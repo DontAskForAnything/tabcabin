@@ -80,6 +80,7 @@ export async function loadDemo(worker: Worker, theme: 'light' | 'dark') {
         await db.table('groups').bulkPut(bundle.groups)
         await db.table('items').bulkPut(bundle.items)
         await db.table('reminders').bulkPut(bundle.reminders)
+        await db.table('tags').bulkPut(bundle.tags ?? [])
         await db
           .table('settings')
           .bulkPut(Object.entries(settings).map(([key, value]) => ({ key, value })))

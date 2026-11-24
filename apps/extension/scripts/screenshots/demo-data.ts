@@ -5,7 +5,9 @@ import {
   makeGroup,
   makeItem,
   makeReminder,
+  makeTag,
   makeWorkspace,
+  type NoteColor,
   positionsAtEnd,
 } from '@tabcabin/core'
 
@@ -13,16 +15,31 @@ import {
 const icon = (url: string) =>
   `https://www.google.com/s2/favicons?domain=${new URL(url).hostname}&sz=64`
 
+/** The demo's tags and their colours. */
+const TAGS: [string, NoteColor][] = [
+  ['backend', 'teal'],
+  ['frontend', 'lilac'],
+  ['design', 'pink'],
+  ['must-read', 'amber'],
+]
+type TagName = (typeof TAGS)[number][0]
+
 type Spec =
-  | { link: string; title: string; text?: string; color?: Item['color'] }
+  | { link: string; title: string; text?: string; color?: Item['color']; tags?: TagName[] }
   | { note: string; color?: Item['color'] }
   | { todo: string; done?: boolean }
-  | { stack: string; links: [string, string][] }
+  | { stack: string; links: [string, string][]; tags?: TagName[] }
 
 /** Self-written demo workspaces used for README screenshots and the demo animation. */
 export function demoBundle(now = Date.now()): Bundle {
   const clock = { now }
   const bundle: Bundle = { workspaces: [], categories: [], groups: [], items: [], reminders: [] }
+  const tagKeys = positionsAtEnd([], TAGS.length)
+  bundle.tags = TAGS.map(([name, color], i) =>
+    makeTag({ name, color, position: tagKeys[i]! }, clock),
+  )
+  const tagIds = (names: TagName[] = []) =>
+    names.map((name) => bundle.tags!.find((tag) => tag.name === name)!.id)
 
   const addGroup = (
     categoryId: string,
@@ -48,6 +65,7 @@ export function demoBundle(now = Date.now()): Bundle {
               favIconUrl: icon(spec.link),
               text: spec.text ?? '',
               color: spec.color ?? null,
+              tagIds: tagIds(spec.tags),
             },
             clock,
           ),
@@ -64,7 +82,10 @@ export function demoBundle(now = Date.now()): Bundle {
           ),
         )
       else {
-        const stack = makeItem({ ...base, kind: 'stack', title: spec.stack }, clock)
+        const stack = makeItem(
+          { ...base, kind: 'stack', title: spec.stack, tagIds: tagIds(spec.tags) },
+          clock,
+        )
         bundle.items.push(stack)
         const childKeys = positionsAtEnd([], spec.links.length)
         spec.links.forEach(([url, title], j) =>
@@ -111,12 +132,17 @@ export function demoBundle(now = Date.now()): Bundle {
   ])
   addGroup(today!.id, g[1]!, '🛠️', 'Build', [
     { link: 'https://github.com/', title: 'GitHub · Pull requests' },
-    { link: 'https://hono.dev/docs/', title: 'Hono – Web framework built on Web Standards' },
+    {
+      link: 'https://hono.dev/docs/',
+      title: 'Hono – Web framework built on Web Standards',
+      tags: ['backend'],
+    },
     {
       link: 'https://orm.drizzle.team/docs/overview',
       title: 'Drizzle ORM – Overview',
       text: 'Try the SQLite driver first',
       color: 'sky',
+      tags: ['backend'],
     },
     {
       stack: 'Design',
@@ -124,18 +150,29 @@ export function demoBundle(now = Date.now()): Bundle {
         ['https://www.figma.com/', 'Figma'],
         ['https://dribbble.com/', 'Dribbble'],
       ],
+      tags: ['design'],
     },
-    { link: 'https://tailwindcss.com/docs', title: 'Tailwind CSS – Documentation' },
+    {
+      link: 'https://tailwindcss.com/docs',
+      title: 'Tailwind CSS – Documentation',
+      tags: ['frontend'],
+    },
   ])
   addGroup(today!.id, g[2]!, '📚', 'Read later', [
-    { link: 'https://web.dev/articles/vitals', title: 'Web Vitals | web.dev' },
+    {
+      link: 'https://web.dev/articles/vitals',
+      title: 'Web Vitals | web.dev',
+      tags: ['frontend', 'must-read'],
+    },
     {
       link: 'https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API',
       title: 'IndexedDB API – MDN',
+      tags: ['frontend'],
     },
     {
       link: 'https://www.smashingmagazine.com/',
       title: 'Smashing Magazine — For Web Designers And Developers',
+      tags: ['design', 'must-read'],
     },
     { link: 'https://news.ycombinator.com/', title: 'Hacker News' },
   ])
@@ -147,21 +184,49 @@ export function demoBundle(now = Date.now()): Bundle {
 
   const r = positionsAtEnd([], 3)
   addGroup(research!.id, r[0]!, '🔐', 'Self-hosting', [
-    { link: 'https://caddyserver.com/docs/', title: 'Caddy Documentation' },
-    { link: 'https://docs.docker.com/compose/', title: 'Docker Compose overview' },
-    { link: 'https://www.sqlite.org/backup.html', title: 'SQLite Backup API' },
-    { link: 'https://letsencrypt.org/docs/', title: "Let's Encrypt – Documentation" },
+    { link: 'https://caddyserver.com/docs/', title: 'Caddy Documentation', tags: ['backend'] },
+    {
+      link: 'https://docs.docker.com/compose/',
+      title: 'Docker Compose overview',
+      tags: ['backend'],
+    },
+    { link: 'https://www.sqlite.org/backup.html', title: 'SQLite Backup API', tags: ['backend'] },
+    {
+      link: 'https://letsencrypt.org/docs/',
+      title: "Let's Encrypt – Documentation",
+      tags: ['backend'],
+    },
   ])
   addGroup(research!.id, r[1]!, '🧩', 'Extensions', [
-    { link: 'https://developer.chrome.com/docs/extensions', title: 'Chrome Extensions' },
-    { link: 'https://wxt.dev/', title: 'WXT – Next-gen Web Extension Framework' },
-    { link: 'https://dexie.org/', title: 'Dexie.js – Minimalistic IndexedDB Wrapper' },
-    { link: 'https://dndkit.com/', title: 'dnd kit – a modern drag and drop toolkit' },
+    {
+      link: 'https://developer.chrome.com/docs/extensions',
+      title: 'Chrome Extensions',
+      tags: ['frontend'],
+    },
+    {
+      link: 'https://wxt.dev/',
+      title: 'WXT – Next-gen Web Extension Framework',
+      tags: ['frontend'],
+    },
+    {
+      link: 'https://dexie.org/',
+      title: 'Dexie.js – Minimalistic IndexedDB Wrapper',
+      tags: ['frontend'],
+    },
+    {
+      link: 'https://dndkit.com/',
+      title: 'dnd kit – a modern drag and drop toolkit',
+      tags: ['frontend'],
+    },
   ])
   addGroup(research!.id, r[2]!, '🎨', 'Inspiration', [
-    { link: 'https://linear.app/', title: 'Linear – Plan and build products' },
-    { link: 'https://www.raycast.com/', title: 'Raycast – Your shortcut to everything' },
-    { link: 'https://arc.net/', title: 'Arc from The Browser Company' },
+    { link: 'https://linear.app/', title: 'Linear – Plan and build products', tags: ['design'] },
+    {
+      link: 'https://www.raycast.com/',
+      title: 'Raycast – Your shortcut to everything',
+      tags: ['design'],
+    },
+    { link: 'https://arc.net/', title: 'Arc from The Browser Company', tags: ['design'] },
   ])
 
   addGroup(homeCat.id, 'a0', '🧳', 'Lisbon', [

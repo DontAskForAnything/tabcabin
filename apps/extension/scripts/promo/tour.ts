@@ -27,7 +27,7 @@ export async function savePage(article: Page, worker: Worker) {
   await expect(popover).toBeVisible()
   await steadyCarets(article)
   await wait(article, 350)
-  await popover.getByRole('textbox').focus()
+  await popover.getByRole('textbox', { name: 'Note' }).focus()
   await typeKeys(article, 'Share with the team on Friday', 30)
   await wait(article, 200)
   for (const name of ['Yellow', 'Tomorrow', 'Save']) {
@@ -116,15 +116,40 @@ async function openCategory(page: Page, name: string) {
   await wait(page, 2500)
 }
 
-/** Opens the reminders and closes them again (1½ bars). */
-async function openReminders(page: Page) {
-  const bell = await center(page, page.getByRole('button', { name: 'Reminders' }))
-  await swoop(page, bell.x, bell.y, 800)
-  await page.mouse.click(bell.x, bell.y)
-  await wait(page, 1940)
+/**
+ * Filters the board by a tag and shows everything again (1½ bars): the filter next to Search, tick
+ * "frontend", close the list, then Escape.
+ */
+async function filterByTag(page: Page) {
+  // The search left the board scrolled a little; glide it back to the start on the way.
+  await page.getByRole('region', { name: 'Launch week' }).evaluate((group) => {
+    let node = group.parentElement
+    while (node && node.scrollLeft === 0) node = node.parentElement
+    if (!node) return
+    const box = node
+    const from = box.scrollLeft
+    const start = performance.now()
+    const step = (now: number) => {
+      const x = Math.min(1, (now - start) / 600)
+      box.scrollLeft = from * (1 - (1 - (1 - x) ** 3))
+      if (x < 1) requestAnimationFrame(step)
+    }
+    requestAnimationFrame(step)
+  })
+  const button = await center(page, page.getByRole('button', { name: 'Filter by tag' }))
+  await swoop(page, button.x, button.y, 600)
+  await page.mouse.click(button.x, button.y)
+  await wait(page, 250)
+  const tag = await center(page, page.getByRole('checkbox', { name: 'frontend' }))
+  await swoop(page, tag.x, tag.y, 380)
+  await page.mouse.click(tag.x, tag.y)
+  await wait(page, 300)
   await page.keyboard.press('Escape')
-  // The rest of the page is inert until the sheet has gone.
-  await expect(page.getByRole('tab', { name: 'Today' })).toBeVisible()
+  await swoop(page, 760, 520, 450)
+  await wait(page, 1150)
+  await page.keyboard.press('Escape')
+  await expect(page.getByText('Showing')).toHaveCount(0)
+  await wait(page, 200)
 }
 
 /**
@@ -154,8 +179,8 @@ async function goDark(page: Page, mark: (name: string) => unknown) {
 }
 
 /**
- * The tour of the new tab page: save a tab by dragging it, add and tick to-dos, search, switch
- * to collections, open reminders, go dark. `mark` is called when each part starts.
+ * The tour of the new tab page: save a tab by dragging it, add and tick to-dos, search, filter
+ * by tag, switch to collections, go dark. `mark` is called when each part starts.
  */
 export async function playTour(page: Page, mark: (name: string) => unknown) {
   await mark('drag')
@@ -166,10 +191,10 @@ export async function playTour(page: Page, mark: (name: string) => unknown) {
   await addTodo(page)
   await mark('search')
   await search(page)
+  await mark('tags')
+  await filterByTag(page)
   await mark('collections')
   await openCategory(page, 'Research')
-  await mark('reminders')
-  await openReminders(page)
   await mark('dark')
   await goDark(page, mark)
   await mark('end')

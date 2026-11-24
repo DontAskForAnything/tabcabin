@@ -355,24 +355,24 @@ const SCENES = [
   },
   {
     mark: 'search',
-    until: 'collections',
+    until: 'tags',
     bars: 1.5,
     title: 'Find anything with <kbd>⌘K</kbd>',
     sub: 'Or <kbd>Ctrl K</kbd>: every workspace, open tab and bookmark.',
   },
   {
+    mark: 'tags',
+    until: 'collections',
+    bars: 1.5,
+    title: 'Tag anything, filter by tag.',
+    sub: 'Coloured tags on links, notes and to-dos.',
+  },
+  {
     mark: 'collections',
-    until: 'reminders',
+    until: 'dark',
     bars: 1.5,
     title: 'Boards or collections.',
     sub: 'Pick a view for each category.',
-  },
-  {
-    mark: 'reminders',
-    until: 'dark',
-    bars: 1.5,
-    title: 'Reminders when it matters.',
-    sub: 'One-time, weekly or monthly.',
   },
   {
     mark: 'dark',

@@ -50,6 +50,7 @@ searchable, and works offline. No account needed and no tracking.
 **Find and remember**
 
 - **Search** (`⌘K` / `Ctrl+K`) across the workspace, all workspaces, open tabs and bookmarks; jump to any result on the board, open a whole group, move a tab or an item to a group with `→`, or add what you typed as a note
+- **Tags** — coloured tags on links, notes, to-dos and stacks (up to five on an item); the filter next to Search shows only what has them, and `#tag` in search lists them
 - **Reminders** — one-time, weekly or monthly; desktop notifications, snooze, and a due count on the toolbar icon
 - **Broken links** _(optional)_ — about once a week TabCabin asks each saved page whether it still loads and marks the ones that do not
 - **Bin** — restore deleted groups and items, or delete them for good
@@ -72,6 +73,10 @@ searchable, and works offline. No account needed and no tracking.
   <tr>
     <td><img src="docs/screenshots/reminders.png" alt="Reminders" /></td>
     <td><img src="docs/screenshots/popover.png" alt="Save popover on a web page" /></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/tags.png" alt="Board filtered by a tag" /></td>
+    <td><img src="docs/screenshots/workspaces.png" alt="Workspace switcher" /></td>
   </tr>
 </table>
 

@@ -26,6 +26,16 @@ for (const theme of ['light', 'dark'] as const) {
     await page.getByRole('tab', { name: 'Today' }).click()
 
     if (theme === 'light') {
+      await page.getByRole('button', { name: 'Filter by tag' }).click()
+      await page.getByRole('checkbox', { name: 'frontend' }).click()
+      // The first Escape only closes the tag list, so the filtered board shows.
+      await page.keyboard.press('Escape')
+      await page.mouse.move(900, 700)
+      await page.waitForTimeout(600)
+      await shot(page, 'tags')
+      await page.keyboard.press('Escape')
+      await expect(page.getByText('Showing')).toHaveCount(0)
+
       await page.keyboard.press('Control+k')
       await page.keyboard.type('docs')
       await page.waitForTimeout(500)

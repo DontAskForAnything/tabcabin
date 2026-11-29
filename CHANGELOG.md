@@ -6,6 +6,11 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- The tip card in the corner has a ⋯ menu with “Don’t show tips again”; Undo or Settings →
+  General brings the tips back
+
 ## [1.5.2] — 2026-11-23
 
 ### Changed

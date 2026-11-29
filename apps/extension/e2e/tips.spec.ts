@@ -73,3 +73,32 @@ test('Settings turn the tips off', async ({ context, extensionId }) => {
   await page.waitForTimeout(1500)
   await expect(page.getByRole('region', { name: 'Did you know' })).toHaveCount(0)
 })
+
+test('the ⋯ menu turns the tips off for good, Undo brings them back', async ({
+  context,
+  extensionId,
+}) => {
+  await tipsDue(context)
+  const page = await openBoard(context, extensionId)
+  const tip = page.getByRole('region', { name: 'Did you know' })
+  const never = async () => {
+    await tip.getByRole('button', { name: 'Tip options' }).click()
+    await page.getByRole('menuitem', { name: 'Don’t show tips again' }).click()
+    await expect(tip).toHaveCount(0)
+  }
+  await expect(tip).toContainText('Right-click a link on any page')
+  await never()
+  const toaster = page.locator('[data-toaster]')
+  await expect(toaster).toContainText('Tips are off')
+  await toaster.getByRole('button', { name: 'Undo' }).click()
+  await expect(tip).toContainText('Right-click a link on any page')
+
+  await never()
+  await page.reload()
+  await expect(page.getByRole('heading', { name: 'Quick links' })).toBeVisible()
+  await page.waitForTimeout(2000)
+  await expect(tip).toHaveCount(0)
+  await page.getByRole('button', { name: 'More' }).click()
+  await page.getByRole('menuitem', { name: 'Settings' }).click()
+  await expect(page.getByRole('switch', { name: 'Show a tip now and then' })).not.toBeChecked()
+})

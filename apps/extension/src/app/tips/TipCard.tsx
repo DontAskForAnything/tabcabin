@@ -1,10 +1,11 @@
-import { Button, IconButton } from '@tabcabin/ui'
+import { Button, IconButton, toast } from '@tabcabin/ui'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { X } from 'lucide-react'
 import { AnimatePresence, motion } from 'motion/react'
 import { Fragment, useEffect, useId, useMemo, useState } from 'react'
 import { getAsk, isDue as feedbackDue } from '@/feedback/ask'
 import { useT } from '@/i18n'
+import { updateSettings } from '@/settings/settings'
 import { useUi } from '@/state/ui'
 import { useSyncServer } from '@/sync/server'
 import { useAccount } from '@/sync/state'
@@ -14,6 +15,7 @@ import type { ActiveContext } from '../useActive'
 import { availableTips, TIPS } from './catalog'
 import { runTipAction } from './runTipAction'
 import { dueTip, getTips, putAway, startTips } from './schedule'
+import { TipMenu } from './TipMenu'
 import { TipVisual } from './TipVisual'
 
 /** Waits a moment after the page opens, so the card does not flash in with the board. */
@@ -21,7 +23,7 @@ const SHOW_AFTER_MS = 1200
 
 /**
  * Now and then a card in the corner of the new tab shows one thing TabCabin can do. Never next
- * to a dialog or the feedback question; Settings → General turns it off.
+ * to a dialog or the feedback question; its ⋯ menu or Settings → General turns it off.
  */
 export function TipCard({ active }: { active: ActiveContext }) {
   const t = useT()
@@ -69,6 +71,15 @@ export function TipCard({ active }: { active: ActiveContext }) {
     void putAway(tip.id, { wait: true })
     if (tip.action) runTipAction(tip.action, { settings, categoryId: active.category?.id })
   }
+  // The same switch as in Settings → General. The tip stays unseen, so Undo brings it back.
+  const never = () => {
+    void updateSettings({ showTips: false })
+    toast({
+      title: t('tips.off'),
+      description: t('tips.offHint'),
+      action: { label: t('common.undo'), onClick: () => void updateSettings({ showTips: true }) },
+    })
+  }
 
   return (
     // "Next tip" lets one card leave before the next comes in.
@@ -85,13 +96,16 @@ export function TipCard({ active }: { active: ActiveContext }) {
         >
           <div className="relative">
             <TipVisual keys={tip.keys} icon={tip.icon} />
-            <IconButton
-              label={t('tips.close')}
-              icon={<X size={15} />}
-              size="sm"
-              className="absolute top-2 right-2 text-accent-ink hover:bg-card/60"
-              onClick={close}
-            />
+            <div className="absolute top-2 right-2 flex gap-0.5">
+              <TipMenu onNever={never} />
+              <IconButton
+                label={t('tips.close')}
+                icon={<X size={15} />}
+                size="sm"
+                className="text-accent-ink hover:bg-card/60"
+                onClick={close}
+              />
+            </div>
           </div>
           <div className="flex flex-col gap-3 px-4 pt-3.5 pb-3.5">
             <div className="flex flex-col gap-1">

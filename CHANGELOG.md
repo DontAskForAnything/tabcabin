@@ -11,6 +11,11 @@ All notable changes to this project are documented here. The format follows
 - The tip card in the corner has a ⋯ menu with “Don’t show tips again”; Undo or Settings →
   General brings the tips back
 
+### Changed
+
+- Website: the home page shows tags, on links in the moving board at the top, as a step next to
+  the screenshots, as a feature and as a question in the FAQ
+
 ## [1.5.2] — 2026-11-23
 
 ### Changed

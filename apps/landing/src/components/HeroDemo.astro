@@ -1,10 +1,17 @@
 ---
 /**
  * A live, animated miniature of the extension (HTML, not a screenshot): a cursor drags an open
- * tab into a group, writes a to-do, ticks another and sets a reminder, then starts over.
- * Designed at 1120×620 and scaled to fit; with reduced motion it stays still.
+ * tab into a group, writes a to-do, ticks another and sets a reminder, then starts over. A few
+ * links carry tags, as on a real board. Designed at 1120×620 and scaled to fit; with reduced
+ * motion it stays still.
  */
 import Logo from './Logo.astro'
+import TagChip from './TagChip.astro'
+
+type Tag = { name: string; color: string }
+const backend: Tag = { name: 'backend', color: 'teal' }
+const frontend: Tag = { name: 'frontend', color: 'lilac' }
+const mustRead: Tag = { name: 'must-read', color: 'amber' }
 
 const tabs = [
   { id: 'drag', letter: 'F', color: '#0f9d8a', title: 'Designing calm software – Field notes' },
@@ -15,12 +22,24 @@ const tabs = [
 ]
 const build = [
   { letter: 'G', color: '#24292f', title: 'GitHub · Pull requests', host: 'github.com' },
-  { letter: 'H', color: '#f05a28', title: 'Hono – Web framework', host: 'hono.dev' },
-  { letter: 'T', color: '#0ea5b7', title: 'Tailwind CSS – Docs', host: 'tailwindcss.com' },
+  { letter: 'H', color: '#f05a28', title: 'Hono – Web framework', host: 'hono.dev', tag: backend },
+  {
+    letter: 'T',
+    color: '#0ea5b7',
+    title: 'Tailwind CSS – Docs',
+    host: 'tailwindcss.com',
+    tag: frontend,
+  },
 ]
 const later = [
-  { letter: 'W', color: '#4f46e5', title: 'Web Vitals | web.dev', host: 'web.dev' },
-  { letter: 'M', color: '#1b1b1f', title: 'IndexedDB API – MDN', host: 'developer.mozilla.org' },
+  { letter: 'W', color: '#4f46e5', title: 'Web Vitals | web.dev', host: 'web.dev', tag: mustRead },
+  {
+    letter: 'M',
+    color: '#1b1b1f',
+    title: 'IndexedDB API – MDN',
+    host: 'developer.mozilla.org',
+    tag: backend,
+  },
   { id: 'hn', letter: 'Y', color: '#f26522', title: 'Hacker News', host: 'news.ycombinator.com' },
 ]
 ---
@@ -168,7 +187,10 @@ const later = [
                     </span>
                     <span class="min-w-0">
                       <span class="block truncate text-[12.5px] font-semibold">{link.title}</span>
-                      <span class="block truncate text-[11px] text-ink-3">{link.host}</span>
+                      <span class="flex min-w-0 items-center gap-1.5">
+                        <span class="truncate text-[11px] text-ink-3">{link.host}</span>
+                        {link.tag && <TagChip {...link.tag} />}
+                      </span>
                     </span>
                   </div>
                 ))}
@@ -208,7 +230,10 @@ const later = [
                       </span>
                       <span class="min-w-0 flex-1">
                         <span class="block truncate text-[12.5px] font-semibold">{link.title}</span>
-                        <span class="block truncate text-[11px] text-ink-3">{link.host}</span>
+                        <span class="flex min-w-0 items-center gap-1.5">
+                          <span class="truncate text-[11px] text-ink-3">{link.host}</span>
+                          {link.tag && <TagChip {...link.tag} />}
+                        </span>
                       </span>
                     </div>
                     {link.id === 'hn' && (

@@ -75,6 +75,10 @@ export const faq: FaqItem[] = [
     html: 'Yes: TabCabin backups, Toby and tabExtend exports, bookmark files from any browser or bookmark manager, OneTab lists, Chrome bookmark folders and your most visited sites. You can also save every open tab at once from the tabs panel, and export everything as JSON, a bookmarks file or CSV. Step by step: moving from <a class="font-medium text-accent-ink hover:underline" href="/alternatives/toby/#moving">Toby</a>, <a class="font-medium text-accent-ink hover:underline" href="/alternatives/onetab/#moving">OneTab</a>, <a class="font-medium text-accent-ink hover:underline" href="/alternatives/workona/#moving">Workona</a>, <a class="font-medium text-accent-ink hover:underline" href="/alternatives/tabextend/#moving">tabExtend</a> or <a class="font-medium text-accent-ink hover:underline" href="/alternatives/session-buddy/#moving">Session Buddy</a>.',
   },
   {
+    q: 'Can I tag links and filter by tags?',
+    a: 'Yes. Links, notes, to-dos and stacks can have up to five coloured tags each, chosen from up to 25 of your own. The filter button next to Search shows only the items with the tags you pick, and #tag in search lists them. Tags sync between computers when you sign in.',
+  },
+  {
     q: 'Which browsers are supported?',
     a: 'Chrome and other Chromium browsers such as Edge, Brave and Vivaldi. The board also opens in Chrome’s side panel.',
   },

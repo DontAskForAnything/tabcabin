@@ -1,0 +1,17 @@
+---
+/** A tag as a small pill in its colour, the same look as on the extension's board. */
+interface Props {
+  name: string
+  /** One of the nine note colours (teal, lilac, amber …). */
+  color: string
+}
+const { name, color } = Astro.props
+---
+
+<span
+  class="inline-flex h-4 flex-none items-center gap-1 rounded-full pr-1.5 pl-1 text-[10px] leading-none font-[560]"
+  style={`background:var(--note-${color}-bg);color:var(--note-${color}-ink)`}
+>
+  <span class="size-1 flex-none rounded-full bg-current opacity-60"></span>
+  {name}
+</span>

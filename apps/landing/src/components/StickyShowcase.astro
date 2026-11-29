@@ -5,6 +5,7 @@ import collections from '../../../../docs/screenshots/collections-light.png'
 import popover from '../../../../docs/screenshots/popover.png'
 import reminders from '../../../../docs/screenshots/reminders.png'
 import search from '../../../../docs/screenshots/search.png'
+import tags from '../../../../docs/screenshots/tags.png'
 import { nb } from '../site'
 import BrowserWindow from './BrowserWindow.astro'
 
@@ -47,6 +48,14 @@ const steps = [
     title: 'Find anything in a keystroke',
     alt: 'TabCabin search showing saved links, open tabs and bookmarks for one query',
     text: 'Ctrl+K searches titles, addresses and notes across workspaces, open tabs and bookmarks, then jumps straight to the result on your board.',
+  },
+  {
+    image: tags,
+    kicker: 'Tags',
+    tab: NEW_TAB,
+    title: 'Tag anything, then filter',
+    alt: 'A TabCabin board filtered by the tag frontend: only the tagged links stay',
+    text: 'Give links, notes and to-dos coloured tags, up to five each. The filter next to Search shows only what carries them, and #tag in Ctrl+K search lists them.',
   },
   {
     image: reminders,

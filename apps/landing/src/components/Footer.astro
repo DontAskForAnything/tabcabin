@@ -1,6 +1,6 @@
 ---
 import { guidePath, guides } from '../guides'
-import { changelog, comparisons, repo, selfHostingGuide } from '../site'
+import { comparisons, repo, selfHostingGuide } from '../site'
 import { versus, versusPath } from '../versus'
 import Logo from './Logo.astro'
 import Etching from './scene/Etching.astro'
@@ -54,7 +54,7 @@ const columns: [string, [string, string][]][] = [
       // The repository links show once the repository is public (REPO_URL).
       ['GitHub', repo],
       ['Self-hosting guide', selfHostingGuide],
-      ['Changelog', changelog],
+      ['Changelog', '/changelog/'],
       ['Licenses', '/third-party-licenses.txt'],
     ].filter((link): link is [string, string] => !!link[1]),
   ],

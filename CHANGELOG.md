@@ -10,6 +10,8 @@ All notable changes to this project are documented here. The format follows
 
 - The tip card in the corner has a ⋯ menu with “Don’t show tips again”; Undo or Settings →
   General brings the tips back
+- Website: a Changelog page with every release, linked from the footer; search engines also get
+  the current version from it
 
 ### Changed
 

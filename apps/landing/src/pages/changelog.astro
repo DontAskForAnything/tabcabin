@@ -1,0 +1,83 @@
+---
+import Blocks from '../components/changelog/Blocks.astro'
+import Footer from '../components/Footer.astro'
+import Nav from '../components/Nav.astro'
+import Layout from '../layouts/Layout.astro'
+import { releases } from '../changelog'
+
+const day = (date: string) =>
+  new Date(date).toLocaleDateString('en', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  })
+const anchor = (version: string) => `v${version.replaceAll('.', '-')}`
+---
+
+<Layout
+  title="Changelog: what’s new in TabCabin"
+  description="Every TabCabin release, newest first: tags and filters, pinned notes, shared groups, sync and the other changes to the tab manager, with their dates."
+  path="/changelog/"
+  breadcrumbs={[['Changelog', '/changelog/']]}
+>
+  <Nav />
+  <main class="mx-auto max-w-3xl px-5 py-16 sm:py-24">
+    <nav class="mb-8 text-[13.5px] text-ink-3" aria-label="Breadcrumb">
+      <a href="/" class="hover:text-ink">
+        Home
+      </a>{' '}
+      /<span class="text-ink-2">Changelog</span>
+    </nav>
+    <h1 class="text-[38px] leading-[1.08] font-semibold tracking-[-0.035em] sm:text-[52px]">
+      Changelog
+    </h1>
+    <p class="mt-6 max-w-2xl text-[18px] leading-relaxed text-ink-2">
+      What changed in each version of TabCabin, newest first. The extension updates itself from the
+      Chrome Web Store, so you always have the latest one.
+    </p>
+
+    <div class="mt-14 flex flex-col">
+      {releases.map((release, index) => (
+        <section
+          id={anchor(release.version)}
+          aria-labelledby={`${anchor(release.version)}-title`}
+          class:list={[
+            'scroll-mt-24 border-line py-10 sm:grid sm:grid-cols-[148px_1fr] sm:gap-8',
+            index > 0 && 'border-t',
+          ]}
+        >
+          <header class="mb-4 flex items-baseline gap-3 sm:mb-0 sm:flex-col sm:gap-1">
+            <h2
+              id={`${anchor(release.version)}-title`}
+              class="font-display text-[26px] leading-none font-bold tracking-[-0.03em] text-ink"
+            >
+              <a href={`#${anchor(release.version)}`} class="hover:text-accent-ink">
+                {release.version}
+              </a>
+            </h2>
+            <time datetime={release.date} class="text-[13.5px] text-ink-3">
+              {day(release.date)}
+            </time>
+          </header>
+          <div class="min-w-0 text-[15.5px] leading-relaxed text-ink-2 [&_a]:font-medium [&_a]:text-accent-ink [&_a:hover]:underline [&_code]:rounded-md [&_code]:bg-subtle [&_code]:px-1.5 [&_code]:py-px [&_code]:font-mono [&_code]:text-[0.88em] [&_code]:text-ink [&_li]:mt-1.5 [&_li]:pl-1 [&_p+p]:mt-3 [&_strong]:font-semibold [&_strong]:text-ink [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:marker:text-ink-4">
+            {release.summary.map((block) => (
+              <Blocks block={block} lead />
+            ))}
+            {release.sections.map((section) => (
+              <Fragment>
+                <h3 class="mt-6 mb-2 text-[12.5px] font-semibold tracking-[0.06em] text-ink-3 uppercase first:mt-0">
+                  {section.title}
+                </h3>
+                {section.blocks.map((block) => (
+                  <Blocks block={block} />
+                ))}
+              </Fragment>
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
+  </main>
+  <Footer />
+</Layout>

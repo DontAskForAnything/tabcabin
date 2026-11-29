@@ -19,6 +19,7 @@ interface Props {
 const { title, description, path = '/', schema = [], breadcrumbs, noindex } = Astro.props
 const canonical = new URL(path, Astro.site)
 const ogImage = new URL('/og.png', Astro.site)
+import { releases } from '../changelog'
 import { analytics, extensionUrl, repo } from '../site'
 const structuredData = {
   '@context': 'https://schema.org',
@@ -30,6 +31,8 @@ const structuredData = {
   url: Astro.site?.toString(),
   image: ogImage.toString(),
   license: 'https://opensource.org/licenses/MIT',
+  softwareVersion: releases[0]?.version,
+  releaseNotes: new URL('/changelog/', Astro.site).toString(),
   ...(extensionUrl && { installUrl: extensionUrl }),
   ...(repo && { codeRepository: repo }),
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },

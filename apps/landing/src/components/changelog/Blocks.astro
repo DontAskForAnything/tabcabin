@@ -1,0 +1,20 @@
+---
+import type { Block } from '../../changelog/parse'
+
+/** A paragraph or a bullet list from the changelog; `lead` is the summary under a version. */
+interface Props {
+  block: Block
+  lead?: boolean
+}
+const { block, lead = false } = Astro.props
+---
+
+{block.kind === 'p' ? (
+  <p class:list={['mt-2 first:mt-0', lead && 'text-[16.5px] text-ink']} set:html={block.html} />
+) : (
+  <ul class="mt-2">
+    {block.items.map((item) => (
+      <li set:html={item} />
+    ))}
+  </ul>
+)}

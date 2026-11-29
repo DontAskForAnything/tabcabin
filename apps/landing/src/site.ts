@@ -21,10 +21,9 @@ export const extensionId = extensionUrl?.match(/\/([a-p]{32})(?:[/?#]|$)/)?.[1]
  */
 export const syncUrl = address(import.meta.env.SYNC_URL)
 
-/** The public GitHub repository. Until it is set, links to the code, guide and changelog stay out. */
+/** The public GitHub repository. Until it is set, links to the code and the guide stay out. */
 export const repo = address(import.meta.env.REPO_URL)
 export const selfHostingGuide = repo && `${repo}/blob/main/docs/self-hosting.md`
-export const changelog = repo && `${repo}/blob/main/CHANGELOG.md`
 
 /**
  * Visit counts with Umami (no cookies, no personal data), only when both are set: the address of

@@ -17,6 +17,8 @@ All notable changes to this project are documented here. The format follows
 
 - Website: the home page shows tags, on links in the moving board at the top, as a step next to
   the screenshots, as a feature and as a question in the FAQ
+- Website: the Guides page also lists the guides for moving over from other tab managers, the
+  OneTab converter and the self-hosting page, as the footer does
 
 ## [1.5.2] — 2026-11-23
 

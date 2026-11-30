@@ -1,0 +1,122 @@
+---
+import { Image } from 'astro:assets'
+import tags from '../../../../docs/screenshots/tags.png'
+import BrowserWindow from '../components/BrowserWindow.astro'
+import ShortAnswer from '../components/guides/ShortAnswer.astro'
+import WaysTable from '../components/guides/WaysTable.astro'
+---
+
+<ShortAnswer>
+  Chrome bookmarks have folders, not tags. You can put a word like #recipes into a bookmark's name
+  and find it with @bookmarks in the address bar, add tags with an extension, or keep your links in
+  TabCabin, where tags have colours and a filter.
+</ShortAnswer>
+
+<h2>1. Put the tags in the bookmark's name</h2>
+<p>Chrome searches the names of your bookmarks, so a word in the name works like a tag.</p>
+<ol>
+  <li>
+    Open the bookmark manager with <kbd>Ctrl+Shift+O</kbd> (<kbd>⌘+Option+B</kbd> on a Mac).
+  </li>
+  <li>
+    Right-click a bookmark, choose Edit and add your tags to the end of the name, for example
+    “Lentil soup #dinner #quick”.
+  </li>
+  <li>
+    To find them, type @bookmarks in the address bar, press <kbd>Tab</kbd> and type the tag. Only
+    the bookmarks with that word in the name or address are listed. The search box at the top of the
+    bookmark manager finds them too.
+  </li>
+</ol>
+<p>
+  Good for a few dozen bookmarks, and the tags travel with Chrome's bookmark sync. The names get
+  long, every tag looks the same, and renaming a tag means editing each bookmark by hand.
+</p>
+
+<h2>2. Add tags with an extension</h2>
+<p>
+  The Chrome Web Store has several extensions that add tags to bookmarks. They work in different
+  ways, so check three things before you pick one.
+</p>
+<ul class="mt-4 list-disc pl-6">
+  <li>
+    Where it keeps the tags. Some write them into the bookmark's name, so they sync with your
+    bookmarks. Others keep them in their own storage, which stays on one computer unless the
+    extension syncs it.
+  </li>
+  <li>
+    What it may read. A bookmark extension asks to read and change all your bookmarks, which is
+    normal for the job.
+  </li>
+  <li>When it was last updated, on its store page. Extensions that nobody updates stop working.</li>
+</ul>
+<p>Good when you want to keep using Chrome's bookmarks and only add tags to them.</p>
+
+<h2>3. Tags with a filter in TabCabin</h2>
+<p>
+  TabCabin is a free, open-source extension that turns the new tab page into boards of links, notes
+  and to-dos. Any of them can have coloured tags, and one button filters the board by them.
+</p>
+<ol>
+  <li>
+    Get TabCabin for Chrome, Edge or Brave and open a new tab. To bring your bookmarks along, open
+    the ⋯ menu, choose Import bookmarks and pick the folders. Each folder becomes a group, and your
+    Chrome bookmarks stay as they are.
+  </li>
+  <li>
+    Right-click a link and choose Tags, or type a tag in the Edit link window. An item can have up
+    to five tags, each in its own colour. When you save a page with <kbd>Ctrl+Shift+S</kbd>, you can
+    tag it right there.
+  </li>
+  <li>
+    Click the filter button next to Search and tick one or more tags. The board shows only the items
+    that have them, and <kbd>Esc</kbd> shows everything again.
+  </li>
+  <li>
+    In search (<kbd>Ctrl+K</kbd>), type #dinner to list everything tagged dinner, or #dinner soup to
+    search among them.
+  </li>
+  <li>Settings → Tags renames a tag, changes its colour or removes it everywhere at once.</li>
+</ol>
+<BrowserWindow class="mt-8">
+  <Image
+    src={tags}
+    alt="A TabCabin board filtered by the tag frontend: only the links with that tag are shown"
+    widths={[720, 1080, 1440]}
+    sizes="(min-width: 800px) 720px, 100vw"
+    class="block w-full"
+  />
+</BrowserWindow>
+<p>
+  Your boards and tags stay in the browser and work offline. Sign in when you want them on your
+  other computers too.
+</p>
+
+<h2>Which one to pick</h2>
+<WaysTable
+  caption="Ways to tag bookmarks in Chrome"
+  columns={['Colours', 'Filter by tag', 'Stays in Chrome bookmarks']}
+  rows={[
+    ['Tags in the name', 'No', 'Through search', 'Yes'],
+    ['A tagging extension', 'Some', 'Usually', 'Depends on the extension'],
+    ['TabCabin', 'Yes, nine', 'Yes, next to Search', 'No, on boards (exports as a bookmarks file)'],
+  ]}
+/>
+
+<h2>Questions</h2>
+<h3>Does Chrome have bookmark tags?</h3>
+<p>
+  No. Chrome sorts bookmarks into folders only, and the bookmarks that extensions can read have no
+  tags either. That is why tagging extensions keep tags in the name or in their own storage.
+</p>
+<h3>Can one bookmark be in two folders?</h3>
+<p>
+  Not as one bookmark. A copy in a second folder is a separate bookmark that does not change with
+  the first. Tags solve this: one link, several tags.
+</p>
+<h3>Can I get my links back out as bookmarks?</h3>
+<p>
+  Yes. In TabCabin, Settings → Data exports a workspace or everything as a bookmarks file that any
+  browser imports. See also{' '}
+  <a href="/guides/save-all-open-tabs-chrome/">how to save all your open tabs</a>.
+</p>

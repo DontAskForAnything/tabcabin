@@ -65,6 +65,16 @@ const all: Guide[] = [
     published: '2026-11-03',
     minutes: 4,
   },
+  {
+    slug: 'tag-bookmarks-chrome',
+    title: 'How to tag bookmarks in Chrome',
+    description:
+      'Chrome bookmarks have folders, not tags. Three ways to tag them anyway: words in the name, a tagging extension, or boards with coloured tags and a filter.',
+    summary: 'Words in the bookmark name, a tagging extension, or coloured tags with a filter.',
+    crumb: 'Tag bookmarks in Chrome',
+    published: '2026-12-01',
+    minutes: 4,
+  },
 ]
 
 // `astro dev` shows every guide, so the next ones can be checked before their day.

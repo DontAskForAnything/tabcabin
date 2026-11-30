@@ -12,6 +12,7 @@ All notable changes to this project are documented here. The format follows
   General brings the tips back
 - Website: a Changelog page with every release, linked from the footer; search engines also get
   the current version from it
+- Website: a guide to tagging bookmarks in Chrome (online on 1 December)
 
 ### Changed
 

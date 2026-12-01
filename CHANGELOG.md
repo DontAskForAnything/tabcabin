@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.5.3] — 2026-12-01
+
 ### Added
 
 - The tip card in the corner has a ⋯ menu with “Don’t show tips again”; Undo or Settings →
@@ -462,7 +464,8 @@ First release: a local-first Chrome extension.
   bookmark folders and most visited sites
 - Keyboard shortcut sheet (`?`), accessibility audit in the test suite, reduced-motion support
 
-[Unreleased]: https://github.com/DontAskForAnything/tabcabin/compare/v1.5.2...HEAD
+[Unreleased]: https://github.com/DontAskForAnything/tabcabin/compare/v1.5.3...HEAD
+[1.5.3]: https://github.com/DontAskForAnything/tabcabin/compare/v1.5.2...v1.5.3
 [1.5.2]: https://github.com/DontAskForAnything/tabcabin/compare/v1.5.1...v1.5.2
 [1.5.1]: https://github.com/DontAskForAnything/tabcabin/compare/v1.5.0...v1.5.1
 [1.5.0]: https://github.com/DontAskForAnything/tabcabin/compare/v1.4.8...v1.5.0

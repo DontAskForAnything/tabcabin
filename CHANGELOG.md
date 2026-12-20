@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.5.4] — 2026-12-20
+
 ### Fixed
 
 - Signing in on a new browser no longer gives the account a second starter board: while the
@@ -470,7 +472,8 @@ First release: a local-first Chrome extension.
   bookmark folders and most visited sites
 - Keyboard shortcut sheet (`?`), accessibility audit in the test suite, reduced-motion support
 
-[Unreleased]: https://github.com/DontAskForAnything/tabcabin/compare/v1.5.3...HEAD
+[Unreleased]: https://github.com/DontAskForAnything/tabcabin/compare/v1.5.4...HEAD
+[1.5.4]: https://github.com/DontAskForAnything/tabcabin/compare/v1.5.3...v1.5.4
 [1.5.3]: https://github.com/DontAskForAnything/tabcabin/compare/v1.5.2...v1.5.3
 [1.5.2]: https://github.com/DontAskForAnything/tabcabin/compare/v1.5.1...v1.5.2
 [1.5.1]: https://github.com/DontAskForAnything/tabcabin/compare/v1.5.0...v1.5.1

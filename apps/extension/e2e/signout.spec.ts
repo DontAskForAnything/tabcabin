@@ -109,10 +109,10 @@ test('on someone else’s computer everything here is removed and the account ke
   await page.getByRole('dialog', { name: 'Welcome to TabCabin' }).press('Escape')
   await pointAt(context, server!.url)
   await page.reload()
+  // Only the new starter board is here, so the account's boards come back without a question.
   await signIn(page)
-  await page.getByRole('button', { name: /Use the server’s data/ }).click()
   await page.getByRole('button', { name: 'Open my boards' }).click()
-  // The account holds a starter workspace from every test browser: look it up with search.
+  // The account may hold several workspaces from the other tests: look the note up with search.
   await expect(page.getByRole('heading', { name: 'Quick links' }).first()).toBeVisible()
   await page.keyboard.press('Control+k')
   await page.getByRole('dialog').getByRole('button', { name: 'All workspaces' }).click()

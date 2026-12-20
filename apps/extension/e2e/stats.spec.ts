@@ -173,7 +173,6 @@ test('every computer of the account shows the same week', async ({ context }) =>
   try {
     const work = await openBoard(other, server!.url)
     await signIn(work)
-    await work.getByRole('button', { name: /Use the server’s data/ }).click()
     await work.getByRole('button', { name: 'Open my boards' }).click()
     const group = work.getByRole('region', { name: 'Quick links' })
     await group.getByRole('button', { name: 'Note or link' }).click()

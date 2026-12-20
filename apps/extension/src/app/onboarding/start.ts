@@ -1,6 +1,7 @@
 import { TEMPLATES, type TemplateId, templateWorkspace } from '@/data/templates'
 import { removeStarter } from '@/db/onboarding'
 import { createWorkspace } from '@/db/repo'
+import { markStarter } from '@/db/starter'
 import type { Locale, Translate } from '@/i18n'
 import type { Settings } from '@/settings/settings'
 import { setActiveCategory } from '../useActive'
@@ -23,5 +24,7 @@ export async function startWith(
       ? templateWorkspace(template, locale, t)
       : { name: t('seed.workspace'), emoji: '🏡', categoryName: t('workspace.mainCategory') },
   )
+  // Until it is changed, this board counts as the first start's, like the starter it replaces.
+  await markStarter(created.workspaceId)
   if (settings) await setActiveCategory(settings, created.workspaceId, created.categoryId)
 }

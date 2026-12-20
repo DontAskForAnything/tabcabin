@@ -1,6 +1,7 @@
-import { ENTITY_TYPES } from '@tabcabin/core'
+import { ENTITY_TYPES, INBOX_ID } from '@tabcabin/core'
 import { ownDeviceId } from '@/db/activity/device'
 import { db } from '@/db/db'
+import { forgetUntouchedStarter, untouchedStarter } from '@/db/starter'
 import type { SyncClient } from './client'
 import { pullAll } from './pull'
 import { pushAll } from './push'
@@ -48,9 +49,22 @@ async function forgetOtherComputers() {
   await db.activity.filter((row) => row.id !== own).delete()
 }
 
-/** Whether this browser has boards of its own (the first sync then asks what to keep). */
+/**
+ * Whether this browser has anything of the user's (the first sync then asks what to keep): boards
+ * other than the untouched starter, pages saved to the Inbox, or tags.
+ */
 export async function localHasData(): Promise<boolean> {
-  return (await db.workspaces.filter((ws) => ws.deletedAt === null).count()) > 0
+  const starterId = (await untouchedStarter())?.workspace.id
+  const counts = await Promise.all([
+    db.workspaces.filter((ws) => ws.deletedAt === null && ws.id !== starterId).count(),
+    db.items
+      .where('groupId')
+      .equals(INBOX_ID)
+      .filter((item) => item.deletedAt === null)
+      .count(),
+    db.tags.filter((tag) => tag.deletedAt === null).count(),
+  ])
+  return counts.some((count) => count > 0)
 }
 
 /**
@@ -61,7 +75,11 @@ export async function firstSync(client: SyncClient, mode: FirstSyncMode) {
   await updateSyncState({ status: 'syncing', lastSeq: 0, error: null })
   await forgetOtherComputers()
   if (mode === 'server') await clearLocalData()
-  else await enqueueEverything()
+  else {
+    // The account has boards already: the untouched starter would only be a second one.
+    if ((await client.pull(0, 1)).changes.length > 0) await forgetUntouchedStarter()
+    await enqueueEverything()
+  }
   await pushAll(client)
   await pullAll(client)
   await updateSyncState({ status: 'synced', lastSyncAt: Date.now() })

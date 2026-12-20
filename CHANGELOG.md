@@ -6,6 +6,12 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- Signing in on a new browser no longer gives the account a second starter board: while the
+  board TabCabin made on the first start (or the one picked in the welcome dialog) is unchanged,
+  the browser takes the account's boards without asking, and Keep both leaves that board out
+
 ## [1.5.3] — 2026-12-01
 
 ### Added

@@ -45,13 +45,14 @@ test('syncs boards between two browsers through the server', async ({ context })
   await expect(a.getByRole('button', { name: 'Sign in to sync' })).toHaveCount(0)
   await expect(a.getByRole('button', { name: /^Up to date/ })).toHaveCount(0)
 
-  // Browser B: has its own starter data, so it asks what to do; take the server's copy.
+  // Browser B: only its untouched starter board, so it takes the account's boards without
+  // asking, and the account gets no second starter.
   const other = await launchExtension()
   try {
     const b = await openBoard(other)
     await signIn(b)
-    await b.getByRole('button', { name: /Use the server’s data/ }).click()
     await expect(b.getByRole('heading', { name: 'You’re signed in' })).toBeVisible()
+    await expect(b.getByRole('button', { name: /Keep both/ })).toHaveCount(0)
     await b.getByRole('button', { name: 'Open my boards' }).click()
     await expect(b.getByRole('heading', { name: 'Shared plans' })).toBeVisible()
     await expect(b.getByRole('heading', { name: 'Welcome' })).toHaveCount(0)

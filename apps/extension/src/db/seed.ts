@@ -11,6 +11,7 @@ import {
 import { applyChanges, entityTables } from './apply'
 import { db } from './db'
 import { openOnboarding } from './onboarding'
+import { markStarter } from './starter'
 
 export interface SeedText {
   workspace: string
@@ -98,6 +99,7 @@ async function seedInTransaction(text: SeedText): Promise<string | null> {
     ...puts('item', [...links, ...tasks, welcomeNote]),
   ])
   await db.meta.put({ key: 'seeded', value: clock.now })
+  await markStarter(workspace.id)
   await openOnboarding(workspace.id, clock.now)
   return workspace.id
 }

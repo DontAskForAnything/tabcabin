@@ -4,6 +4,7 @@ import { templateWorkspace } from '@/data/templates'
 import { removeStarter, startedWithTemplate } from '@/db/onboarding'
 import { createWorkspace } from '@/db/repo'
 import { ensureSeed } from '@/db/seed'
+import { markStarter } from '@/db/starter'
 import type { Translate } from '@/i18n'
 import { translate } from '@/i18n/translate'
 import { getSettings, updateSettings } from '@/settings/settings'
@@ -17,9 +18,10 @@ export async function addTemplate(id: TemplateId): Promise<string> {
   const { locale } = await getSettings()
   const t: Translate = (key, params) => translate(locale, key, params)
   await ensureSeed(seedText(t))
-  await removeStarter()
+  const replaced = await removeStarter()
   const workspace = templateWorkspace(templateById(id), locale, t)
   const created = await createWorkspace(workspace)
+  if (replaced) await markStarter(created.workspaceId)
   await startedWithTemplate(id)
   const { activeCategoryIds } = await getSettings()
   await updateSettings({

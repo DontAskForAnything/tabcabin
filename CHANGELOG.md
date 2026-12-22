@@ -6,6 +6,10 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- Website: two guides lost the space before a key or a link at the end of a line
+
 ## [1.5.4] — 2026-12-20
 
 ### Fixed

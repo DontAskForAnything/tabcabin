@@ -96,6 +96,17 @@ const all: Guide[] = [
     published: '2027-01-05',
     minutes: 6,
   },
+  {
+    slug: 'chrome-tab-groups-vs-tab-manager',
+    title: 'Chrome tab groups or a tab manager: which one to use',
+    searchTitle: 'Chrome tab groups vs a tab manager',
+    description:
+      'Tab groups organise the tabs you have open; a tab manager keeps the pages you want to come back to. What each is good for, and how to use both together.',
+    summary: 'What tab groups do well, where they fall short, and how to use both together.',
+    crumb: 'Tab groups or a tab manager',
+    published: '2027-01-12',
+    minutes: 4,
+  },
 ]
 
 // `astro dev` shows every guide, so the next ones can be checked before their day.

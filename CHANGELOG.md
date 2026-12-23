@@ -10,6 +10,7 @@ All notable changes to this project are documented here. The format follows
 
 - Website: a guide to exporting your collections from Toby (online on 29 December)
 - Website: a guide to running your own tab sync server on a Raspberry Pi (online on 5 January)
+- Website: a guide to Chrome tab groups or a tab manager (online on 12 January)
 
 ### Fixed
 

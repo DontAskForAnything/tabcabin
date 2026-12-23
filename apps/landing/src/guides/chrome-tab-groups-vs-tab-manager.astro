@@ -1,0 +1,123 @@
+---
+import { Image } from 'astro:assets'
+import board from '../../../../docs/screenshots/board-light.png'
+import BrowserWindow from '../components/BrowserWindow.astro'
+import ShortAnswer from '../components/guides/ShortAnswer.astro'
+import WaysTable from '../components/guides/WaysTable.astro'
+---
+
+<ShortAnswer>
+  tab groups are best for the tabs you are working with right now: they sit in the tab strip, fold
+  away and sync with your Google account. A tab manager is best for what you want to keep: links you
+  are not using today, with notes, search and room for hundreds of pages. Many people use both.
+</ShortAnswer>
+
+<h2>1. What Chrome tab groups do well</h2>
+<p>
+  Tab groups are built into Chrome. They give a set of open tabs a name and a colour, so a window
+  with thirty tabs turns into four labelled bundles.
+</p>
+<ol>
+  <li>Right-click a tab and choose Add tab to group → New group.</li>
+  <li>Type a name and pick a colour. To change them later, right-click the group's name.</li>
+  <li>Drag more tabs into the group, or out of it.</li>
+  <li>
+    Click the group's name to collapse it to a small label, and click again to bring the tabs back.
+  </li>
+</ol>
+<p>
+  When you right-click a group and choose Close group, it is not deleted: it waits in the bookmarks
+  bar or in the menu under Tab groups, and opens again in one click. With history and tabs synced to
+  your Google account, your groups appear on your other computers too.
+</p>
+
+<h2>2. Where tab groups fall short</h2>
+<ul class="mt-4 list-disc pl-6">
+  <li>
+    Every group is made of open tabs. A group you keep open uses memory, and one you close is out of
+    sight in a menu.
+  </li>
+  <li>There is no place for a note: why you kept a page, what to do with it next.</li>
+  <li>
+    Finding something means remembering which group it was in. Tab search (<kbd>Ctrl+Shift+A</kbd>,{' '}
+    <kbd>⌘+Shift+A</kbd> on a Mac) looks through the tabs you have open.
+  </li>
+  <li>Sync needs a Google account, and only works between copies of Chrome.</li>
+</ul>
+
+<h2>3. What a tab manager adds</h2>
+<p>
+  A tab manager keeps links without keeping the tabs open. You save a page, close the tab, and the
+  link waits in a list or on a board until you need it. Most of them also let you search everything
+  you saved and write a few words next to a link. The price is one more extension, and a habit:
+  saving, not just leaving tabs open.
+</p>
+
+<h2>4. Use both with TabCabin</h2>
+<p>
+  TabCabin is a free, open-source extension that turns the new tab page into boards of links, notes
+  and to-dos, and it works together with tab groups rather than against them.
+</p>
+<ol>
+  <li>Get TabCabin for Chrome, Edge or Brave and open a new tab.</li>
+  <li>
+    The tabs panel on the left lists your open tabs, with each tab group as a block of its own.
+    Point at a block, click Save tab group and choose New group: the links land on your board in a
+    group with the same name. You can also add them to a group you already have.
+  </li>
+  <li>
+    Close the tabs. The links stay on the board, where search finds them and notes fit next to them.
+  </li>
+  <li>
+    When you need them again, open the group's ⋯ menu on the board and choose Open all as tab group:
+    the links come back as a tab group in the window you are in.
+  </li>
+</ol>
+<BrowserWindow class="mt-8">
+  <Image
+    src={board}
+    alt="TabCabin board with the open tabs panel on the left and groups of links, notes and to-dos"
+    widths={[720, 1080, 1440]}
+    sizes="(min-width: 800px) 720px, 100vw"
+    class="block w-full"
+  />
+</BrowserWindow>
+<p>
+  In Settings you can make every group's open button use a tab group in this window instead of a new
+  window. Signing in is only needed if you want the same boards on another computer.
+</p>
+
+<h2>Which one to pick</h2>
+<WaysTable
+  caption="Tab groups or a tab manager"
+  columns={['Best for', 'Notes and search', 'Sync']}
+  rows={[
+    ['Chrome tab groups', 'Tabs you use today', 'No notes; search in open tabs', 'Google account'],
+    ['A tab manager', 'Pages you want to keep', 'Usually both', 'Depends on the tool'],
+    [
+      'TabCabin with tab groups',
+      'Both, one click apart',
+      'Notes, to-dos and search',
+      'Optional TabCabin account',
+    ],
+  ]}
+/>
+
+<h2>Questions</h2>
+<h3>Do tab groups save memory?</h3>
+<p>
+  Collapsing a group hides its tabs but they stay loaded. Closing the group frees the memory, and so
+  does saving the links somewhere and closing the tabs.
+</p>
+<h3>What happens to a tab group when I delete it?</h3>
+<p>
+  Chrome removes it from this computer and from your other computers signed in to the same Google
+  account. Closing a group instead keeps it in the bookmarks bar or the menu.
+</p>
+<h3>Can I turn my tab groups into bookmarks?</h3>
+<p>
+  Not one group at a time. <kbd>Ctrl+Shift+D</kbd> (<kbd>⌘+Shift+D</kbd> on a Mac) bookmarks every
+  tab in the window as one folder, groups included. TabCabin can export a board as a bookmarks file
+  too, from Settings → Data. For more on saving tabs, see the{' '}
+  <a href="/alternatives/">comparison of tab managers</a>.
+</p>

@@ -36,5 +36,4 @@ What's planned for TabCabin. Finished items move to the [changelog](CHANGELOG.md
 
 ## Website
 
-- [ ] Guides: a new one every Tuesday again (moving from Toby, your own sync server on a Raspberry
-      Pi, tab groups or a tab manager, and a queue for January)
+- [ ] Guides: new topics for the Tuesdays after 12 January

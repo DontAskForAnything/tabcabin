@@ -1,0 +1,133 @@
+---
+import { Image } from 'astro:assets'
+import collections from '../../../../docs/screenshots/collections-light.png'
+import BrowserWindow from '../components/BrowserWindow.astro'
+import ShortAnswer from '../components/guides/ShortAnswer.astro'
+import WaysTable from '../components/guides/WaysTable.astro'
+---
+
+<ShortAnswer>
+  in Toby, click Settings at the bottom of the sidebar, then Preferences under your workspace's
+  name, then Export next to Export Data, and download the .JSON file. It keeps your notes and tags,
+  and TabCabin imports it as it is: Settings → Data → Import from a file.
+</ShortAnswer>
+
+<h2>Before you start</h2>
+<p>
+  Toby exports one workspace at a time. If you have several, repeat the export for each of them, so
+  that no collection is left behind. Exporting only makes a copy: your collections stay in Toby
+  until you remove them yourself.
+</p>
+
+<h2>1. Export a whole workspace</h2>
+<ol>
+  <li>Open a new tab, where Toby shows your collections.</li>
+  <li>Click Settings at the bottom of the left sidebar.</li>
+  <li>Under your workspace's name, click Preferences.</li>
+  <li>Click Export next to Export Data.</li>
+  <li>In the window that opens, click Download next to the format you want.</li>
+</ol>
+<p>
+  To export just a few collections, tick them instead (the checkbox shows when you hover over a
+  collection) and click Export in the bar at the bottom. A single collection has Export in its ···
+  menu.
+</p>
+
+<h2>2. Pick the right format</h2>
+<ul class="mt-4 list-disc pl-6">
+  <li>
+    <strong>.JSON</strong> is the full copy: collections with their notes and tags. Keep this one as
+    your backup.
+  </li>
+  <li>
+    <strong>.HTML</strong> is a bookmarks file that any browser can import, without notes or tags.
+  </li>
+  <li>
+    <strong>.TXT</strong> is a plain list of your collections and their links, easy to read or edit.
+  </li>
+</ul>
+<p>
+  If you are not sure, download the JSON file: it has the most in it, and you can always export
+  again later.
+</p>
+
+<h2>3. Move the links to Chrome bookmarks</h2>
+<p>
+  The simplest place to move to is the browser itself. Bookmarks have no notes, but they need no
+  extension and sync with your Google account.
+</p>
+<ol>
+  <li>In Toby, export the workspace as .HTML.</li>
+  <li>In Chrome, open the menu ⋮ → Bookmarks and lists → Import bookmarks and settings.</li>
+  <li>Choose Bookmarks HTML File, click Choose File and pick the file from Toby.</li>
+  <li>
+    The links arrive in a new folder of imported bookmarks. Open the bookmark manager with{' '}
+    <kbd>Ctrl+Shift+O</kbd> (<kbd>⌘+Option+B</kbd> on a Mac) to sort them.
+  </li>
+</ol>
+
+<h2>4. Move your collections to TabCabin</h2>
+<p>
+  If you liked Toby's collections on the new tab page, TabCabin works the same way. It is a free,
+  open-source extension that turns the new tab page into boards, with a collections view much like
+  Toby's, and it reads Toby's JSON file directly.
+</p>
+<ol>
+  <li>Get TabCabin for Chrome, Edge or Brave and open a new tab.</li>
+  <li>Open Settings → Data → Import from a file and choose the JSON file from Toby.</li>
+  <li>
+    The links arrive in a new workspace, “Imported from Toby”. Spaces become categories, collections
+    become groups, and your own titles stay.
+  </li>
+  <li>
+    A link's description becomes its note, and its Toby tags are written into that note as words
+    like #work, so search still finds them.
+  </li>
+  <li>
+    Pick Collections at the top of the page for the familiar look, or Board to drag groups side by
+    side.
+  </li>
+</ol>
+<BrowserWindow class="mt-8">
+  <Image
+    src={collections}
+    alt="Groups of links in TabCabin's collections view"
+    widths={[720, 1080, 1440]}
+    sizes="(min-width: 800px) 720px, 100vw"
+    class="block w-full"
+  />
+</BrowserWindow>
+<p>
+  The HTML and TXT exports work too, but they have no notes or tags. Each import goes into a new
+  workspace, so import one file per Toby workspace and nothing you already have is overwritten.
+</p>
+
+<h2>Which one to pick</h2>
+<WaysTable
+  caption="Where to move your Toby collections"
+  columns={['Notes and tags', 'On the new tab page', 'Needs']}
+  rows={[
+    ['Keep the JSON file', 'Yes, in the file', 'No', 'Nothing, it is a backup'],
+    ['Chrome bookmarks', 'No', 'No', 'Nothing extra'],
+    ['TabCabin', 'Yes, as notes', 'Yes, as boards or collections', 'A free extension'],
+  ]}
+/>
+
+<h2>Questions</h2>
+<h3>Does exporting remove anything from Toby?</h3>
+<p>
+  No. The export is a copy. Keep Toby until you have checked that everything arrived where you moved
+  it.
+</p>
+<h3>How do I export every workspace at once?</h3>
+<p>
+  You can't: Toby exports one workspace at a time. Switch to each workspace and repeat the steps
+  above, and give the files names you will recognise later.
+</p>
+<h3>What does TabCabin do differently from Toby?</h3>
+<p>
+  It keeps your boards in the browser and needs no account; signing in is only for sync between your
+  computers. It also has notes, to-dos and reminders next to the links, with no limit on tabs. The{' '}
+  <a href="/alternatives/toby/">Toby comparison</a> has the full table, and{' '}
+  <a href="/alternatives/toby-vs-onetab/">Toby vs OneTab</a> compares the two most common choices.
+</p>

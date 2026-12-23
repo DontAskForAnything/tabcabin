@@ -75,6 +75,16 @@ const all: Guide[] = [
     published: '2026-12-01',
     minutes: 4,
   },
+  {
+    slug: 'export-toby-collections',
+    title: 'How to export your collections from Toby',
+    description:
+      'Toby exports one workspace at a time, as JSON, HTML or a text list. How to export every collection with its notes and tags, and where to move them.',
+    summary: 'Export each workspace with its notes and tags, then move it to bookmarks or a board.',
+    crumb: 'Export from Toby',
+    published: '2026-12-29',
+    minutes: 4,
+  },
 ]
 
 // `astro dev` shows every guide, so the next ones can be checked before their day.

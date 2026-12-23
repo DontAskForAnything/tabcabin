@@ -6,6 +6,10 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Website: a guide to exporting your collections from Toby (online on 29 December)
+
 ### Fixed
 
 - Website: two guides lost the space before a key or a link at the end of a line

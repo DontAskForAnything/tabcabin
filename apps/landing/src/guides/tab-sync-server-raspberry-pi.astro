@@ -1,0 +1,149 @@
+---
+import ShortAnswer from '../components/guides/ShortAnswer.astro'
+import WaysTable from '../components/guides/WaysTable.astro'
+import { repo, selfHostingGuide } from '../site'
+
+const source = repo ? `${repo}.git` : 'https://github.com/<you>/tabcabin.git'
+---
+
+<ShortAnswer>
+  install Docker on a Raspberry Pi 4 or 5, download the TabCabin server, put your address in its
+  settings file and start it with one command. Then build the extension with that address, and every
+  computer you sign in on syncs through your Pi.
+</ShortAnswer>
+
+<h2>What you need</h2>
+<ul class="mt-4 list-disc pl-6">
+  <li>
+    A Raspberry Pi 4 or 5 with the 64-bit Raspberry Pi OS. The server is small: it uses a few dozen
+    MB of memory and keeps everything in one database file.
+  </li>
+  <li>
+    An address for it, such as tabs.example.com, pointing at your home connection. If your home
+    address changes from time to time, a dynamic DNS service keeps the name up to date.
+  </li>
+  <li>
+    Ports 80 and 443 forwarded from your router to the Pi, so the server can get a security
+    certificate and your computers can reach it from anywhere.
+  </li>
+</ul>
+<p>
+  The same steps work on any small Linux server or VPS that runs Docker, if you would rather not
+  keep the Pi at home.
+</p>
+
+<h2>1. Install Docker</h2>
+<p>
+  Raspberry Pi OS is Debian underneath, so follow Docker's install guide for Debian, including the
+  Compose plugin. Check that it works:
+</p>
+<pre class="mt-4 overflow-x-auto rounded-[14px] bg-subtle p-4 font-mono text-[13.5px] text-ink"><code>docker compose version</code></pre>
+
+<h2>2. Download and set up the server</h2>
+<pre class="mt-4 overflow-x-auto rounded-[14px] bg-subtle p-4 font-mono text-[13.5px] text-ink"><code>git clone {source}
+cd tabcabin
+cp .env.example .env
+nano .env</code></pre>
+<p>In the settings file, fill in three lines:</p>
+<ul class="mt-4 list-disc pl-6">
+  <li>
+    <strong>DOMAIN</strong>: your address, for example tabs.example.com.
+  </li>
+  <li>
+    <strong>ADMIN_USERNAME</strong> and <strong>ADMIN_PASSWORD</strong>: your own account, made on
+    the first start. Remove the password from the file afterwards.
+  </li>
+</ul>
+<p>
+  New accounts are off by default. To add your family, create their accounts yourself later, or set
+  ALLOW_SIGNUP to true for a while.
+</p>
+
+<h2>3. Start it</h2>
+<pre class="mt-4 overflow-x-auto rounded-[14px] bg-subtle p-4 font-mono text-[13.5px] text-ink"><code>docker compose --profile caddy up -d</code></pre>
+<p>
+  The first start takes a few minutes on a Pi: it builds the server and starts a small web server in
+  front of it that fetches the certificate by itself. Open https://tabs.example.com/health in a
+  browser (with your address); when it shows a short line with "ok": true, the server is running.
+</p>
+
+<h2>4. Build the extension with your address</h2>
+<p>
+  The address of the sync server is part of the extension itself, so nobody has to type it in. The
+  version from the Chrome Web Store syncs through the TabCabin sync server; to use your Pi, build
+  your own copy on your computer (it needs Node and pnpm):
+</p>
+<pre class="mt-4 overflow-x-auto rounded-[14px] bg-subtle p-4 font-mono text-[13.5px] text-ink"><code>echo 'WXT_SYNC_SERVER=https://tabs.example.com' &gt; apps/extension/.env
+pnpm install
+pnpm --filter @tabcabin/extension build</code></pre>
+<p>
+  Then open chrome://extensions, turn on Developer mode, click Load unpacked and choose the folder
+  apps/extension/.output/chrome-mv3. If you would rather not build it yourself, a copy of the
+  repository on GitHub can build it for you: the steps are in the{' '}
+  {selfHostingGuide ? <a href={selfHostingGuide}>self-hosting guide</a> : 'self-hosting guide'}.
+</p>
+
+<h2>5. Sign in on every computer</h2>
+<p>
+  Open a new tab, click Sign in at the top and use the account from step 2. If the browser already
+  has boards and so does the account, you choose whether to keep both. From then on every change is
+  sent right away, and changes from your other computers arrive while you look.
+</p>
+
+<h2>Or use Coolify</h2>
+<p>
+  If you already run Coolify on a server, add the repository as an application with the Dockerfile
+  in apps/server, give it a volume at /data so the database survives updates, and set PUBLIC_URL to
+  your address. Coolify handles the certificate. The{' '}
+  {selfHostingGuide ? <a href={selfHostingGuide}>self-hosting guide</a> : 'self-hosting guide'}{' '}
+  lists every setting.
+</p>
+
+<h2>Keep a backup</h2>
+<p>
+  Your boards also stay in each browser, but the server is the copy that ties them together. Run the
+  backup script in the repository's deploy folder every night (a cron job is enough) and copy the
+  backups off the Pi now and then, for example to a USB drive.
+</p>
+
+<h2>Which one to pick</h2>
+<WaysTable
+  caption="Where to run your own sync server"
+  columns={['Cost', 'Upkeep', 'Good for']}
+  rows={[
+    [
+      'Raspberry Pi at home',
+      'The Pi and its power',
+      'Router settings, updates',
+      'You and your family',
+    ],
+    ['A small VPS', 'A few dollars a month', 'Updates', 'Reaching it without a home connection'],
+    [
+      'Coolify',
+      'The server you already have',
+      'Least, it deploys for you',
+      'People who run Coolify',
+    ],
+  ]}
+/>
+
+<h2>Questions</h2>
+<h3>Do I have to build the extension myself?</h3>
+<p>
+  Yes. The store version always syncs through the TabCabin sync server, and there is no setting for
+  another address, so nobody has to deal with one. A build with your address syncs through your Pi.
+</p>
+<h3>Does TabCabin work when the Pi is off?</h3>
+<p>
+  Yes. Every browser keeps its own copy of your boards and works offline. Changes wait and sync as
+  soon as the server is back.
+</p>
+<h3>How do I update the server?</h3>
+<p>
+  In the tabcabin folder, run git pull and then the start command from step 3 with --build at the
+  end. Your data stays, and the database updates itself when the server starts.
+</p>
+<p>
+  The <a href="/self-hosted-tab-manager/">self-hosted tab manager</a> page has more on what the
+  server stores and why you might run one.
+</p>

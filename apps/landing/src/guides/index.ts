@@ -85,6 +85,17 @@ const all: Guide[] = [
     published: '2026-12-29',
     minutes: 4,
   },
+  {
+    slug: 'tab-sync-server-raspberry-pi',
+    title: 'How to run your own tab sync server on a Raspberry Pi',
+    searchTitle: 'Your own tab sync server on a Raspberry Pi',
+    description:
+      'Keep your tabs and boards on a Raspberry Pi at home: install Docker, start the TabCabin server with one command and build the extension with its address.',
+    summary: 'Docker on a Pi, one command to start, and an extension built with your address.',
+    crumb: 'Sync server on a Raspberry Pi',
+    published: '2027-01-05',
+    minutes: 6,
+  },
 ]
 
 // `astro dev` shows every guide, so the next ones can be checked before their day.

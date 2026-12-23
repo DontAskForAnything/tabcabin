@@ -9,6 +9,7 @@ All notable changes to this project are documented here. The format follows
 ### Added
 
 - Website: a guide to exporting your collections from Toby (online on 29 December)
+- Website: a guide to running your own tab sync server on a Raspberry Pi (online on 5 January)
 
 ### Fixed
 

@@ -6,9 +6,6 @@ What's planned for TabCabin. Finished items move to the [changelog](CHANGELOG.md
 
 - [ ] Boards on the web: sign in on the website and use it on a phone, maybe as an installable app
       (PWA)
-- [ ] Big boards stay fast: a long group shows its first items and "Show N more", groups out of
-      sight draw when you scroll to them; Settings sets how many items a group shows (or all), and
-      someone who often clicks "Show more" gets a corner card that offers to show more by default
 - [ ] Number keys 1–9 switch workspaces (in the order of the workspace menu, which shows the
       numbers)
 - [ ] Delete your account from Settings → Account & sync: a clear warning that it can't be undone,

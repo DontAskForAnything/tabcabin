@@ -3,13 +3,13 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { X } from 'lucide-react'
 import { AnimatePresence, motion } from 'motion/react'
 import { Fragment, useEffect, useId, useMemo, useState } from 'react'
-import { getAsk, isDue as feedbackDue } from '@/feedback/ask'
 import { useT } from '@/i18n'
 import { updateSettings } from '@/settings/settings'
 import { useUi } from '@/state/ui'
 import { useSyncServer } from '@/sync/server'
 import { useAccount } from '@/sync/state'
-import { useReviewsUrl } from '../feedback/useReviewsUrl'
+import { useShowMoreDue } from '../board/more/useShowMoreDue'
+import { useFeedbackShown } from '../feedback/useFeedbackShown'
 import { useCommandShortcut } from '../shared/useCommandShortcut'
 import type { ActiveContext } from '../useActive'
 import { availableTips, TIPS } from './catalog'
@@ -29,11 +29,9 @@ export function TipCard({ active }: { active: ActiveContext }) {
   const t = useT()
   const titleId = useId()
   const state = useLiveQuery(getTips, [])
-  const ask = useLiveQuery(getAsk, [])
   const modal = useUi((s) => s.modal)
   const account = useAccount()
   const server = useSyncServer()
-  const reviews = useReviewsUrl()
   const saveKeys = useCommandShortcut('_execute_action')
   const inboxKeys = useCommandShortcut('save-to-inbox')
   const [now] = useState(Date.now)
@@ -60,9 +58,11 @@ export function TipCard({ active }: { active: ActiveContext }) {
     [settings, account, signedIn, server, saveKeys, inboxKeys],
   )
   const tip = dueTip(tips, state, now)
-  // The feedback card takes the same corner (it shows only where it can rate or send).
-  const feedbackShown = feedbackDue(ask, now) && (!!reviews || !!server)
-  const shown = !!tip && !!settings?.showTips && waited && modal === null && !feedbackShown
+  // The feedback question and the "show more" offer take the same corner first.
+  const feedbackShown = useFeedbackShown()
+  const showMoreDue = useShowMoreDue(settings)
+  const shown =
+    !!tip && !!settings?.showTips && waited && modal === null && !feedbackShown && !showMoreDue
 
   const close = () => tip && void putAway(tip.id, { wait: true })
   const next = () => tip && void putAway(tip.id, { wait: false })

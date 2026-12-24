@@ -1,6 +1,11 @@
 import { SegmentedControl } from '@tabcabin/ui'
 import { type Locale, useT } from '@/i18n'
-import { DEFAULT_SETTINGS, type OpenGroupIn, updateSettings } from '@/settings/settings'
+import {
+  DEFAULT_SETTINGS,
+  type ItemsPerGroup,
+  type OpenGroupIn,
+  updateSettings,
+} from '@/settings/settings'
 import type { ActiveContext } from '../useActive'
 import { LinkChecksRow } from './LinkChecksRow'
 import { Row, SwitchRow } from './Row'
@@ -41,6 +46,23 @@ export function GeneralSettings({ active }: { active: ActiveContext }) {
           options={[
             { value: 'window', label: t('settings.openGroupWindow') },
             { value: 'here', label: t('settings.openGroupHere') },
+          ]}
+        />
+      </Row>
+      <Row label={t('settings.itemsPerGroup')} hint={t('settings.itemsPerGroupHint')}>
+        <SegmentedControl<string>
+          label={t('settings.itemsPerGroup')}
+          value={String(settings.itemsPerGroup)}
+          onValueChange={(value) =>
+            void updateSettings({
+              itemsPerGroup: (value === 'all' ? 'all' : Number(value)) as ItemsPerGroup,
+            })
+          }
+          options={[
+            { value: '10', label: '10' },
+            { value: '20', label: '20' },
+            { value: '50', label: '50' },
+            { value: 'all', label: t('settings.itemsAll') },
           ]}
         />
       </Row>

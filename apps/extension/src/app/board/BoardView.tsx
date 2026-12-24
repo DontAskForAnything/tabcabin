@@ -14,9 +14,12 @@ import { BoardContext } from './BoardContext'
 import { GroupCard } from './group/GroupCard'
 import { InboxColumn } from './inbox/InboxColumn'
 import { useInbox } from './inbox/useInbox'
+import { eagerCount, LazyGroup } from './lazy/LazyGroup'
 import { NewGroupColumn } from './group/NewGroupColumn'
 import { filterByTags } from '../tags/filterBoard'
 import { useTagFilter } from '../tags/useTagFilter'
+import { DEFAULT_SETTINGS } from '@/settings/settings'
+import { DEFAULT_GROUP_WIDTH } from './group/width'
 
 export function BoardView({ active, compact }: { active: ActiveContext; compact: boolean }) {
   const t = useT()
@@ -76,9 +79,13 @@ export function BoardView({ active, compact }: { active: ActiveContext; compact:
       </BoardContext.Provider>
     )
 
+  const axis = compact ? 'y' : 'x'
+  const eager = eagerCount(axis, DEFAULT_GROUP_WIDTH)
+  const limit = active.settings?.itemsPerGroup ?? DEFAULT_SETTINGS.itemsPerGroup
   return (
     <BoardContext.Provider value={context}>
       <div
+        data-lazy-root={compact ? undefined : ''}
         className={cn(
           'flex flex-1 gap-5 pb-7 dense:gap-3.5',
           compact ? 'flex-col px-4' : 'items-start overflow-x-auto px-7 pt-1.5',
@@ -88,13 +95,21 @@ export function BoardView({ active, compact }: { active: ActiveContext; compact:
         {groups.map((group, index) => (
           <Fragment key={group.id}>
             {insertAt === index && <GroupDropLine axis={compact ? 'y' : 'x'} />}
-            <GroupCard
+            <LazyGroup
               group={group}
-              index={index}
-              actions={actions}
-              active={active}
-              compact={compact}
-            />
+              eager={index < eager}
+              axis={axis}
+              width={compact ? undefined : (group.width ?? DEFAULT_GROUP_WIDTH)}
+              limit={limit}
+            >
+              <GroupCard
+                group={group}
+                index={index}
+                actions={actions}
+                active={active}
+                compact={compact}
+              />
+            </LazyGroup>
           </Fragment>
         ))}
         {insertAt !== null && insertAt >= groups.length && (

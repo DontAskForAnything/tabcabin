@@ -8,6 +8,8 @@ export type SidebarMode = 'rail' | 'pinned'
 export type Density = 'comfortable' | 'compact'
 /** Where a group's open button puts its links: a new window, or a tab group in this window. */
 export type OpenGroupIn = 'window' | 'here'
+/** How many items a group shows before "Show more". */
+export type ItemsPerGroup = 10 | 20 | 50 | 'all'
 
 export interface Shortcuts {
   newGroup: string
@@ -27,6 +29,7 @@ export interface Settings {
   openLinksInNewTab: boolean
   focusExistingTab: boolean
   openGroupIn: OpenGroupIn
+  itemsPerGroup: ItemsPerGroup
   closeTabOnSave: boolean
   density: Density
   showUrls: boolean
@@ -62,6 +65,7 @@ export const DEFAULT_SETTINGS: Settings = {
   openLinksInNewTab: false,
   focusExistingTab: true,
   openGroupIn: 'window',
+  itemsPerGroup: 20,
   closeTabOnSave: true,
   density: 'comfortable',
   showUrls: true,

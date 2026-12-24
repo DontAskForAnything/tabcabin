@@ -11,6 +11,9 @@ All notable changes to this project are documented here. The format follows
 - Website: a guide to exporting your collections from Toby (online on 29 December)
 - Website: a guide to running your own tab sync server on a Raspberry Pi (online on 5 January)
 - Website: a guide to Chrome tab groups or a tab manager (online on 12 January)
+- Big boards open fast: a long group shows its first 20 items and the rest with “Show more” (how
+  many is in Settings → General), groups far along the board are drawn as you scroll to them, and
+  after a few “Show more” clicks a card offers to show more of every group from the start
 
 ### Fixed
 

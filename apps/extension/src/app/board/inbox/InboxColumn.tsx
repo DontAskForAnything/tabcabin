@@ -2,11 +2,14 @@ import { INBOX_EMOJI } from '@tabcabin/core'
 import { cn } from '@tabcabin/ui'
 import type { BoardGroup } from '@/db/hooks'
 import { useT } from '@/i18n'
+import { DEFAULT_SETTINGS } from '@/settings/settings'
 import { LinkCard } from '../../collections/LinkCard'
 import type { ActiveContext } from '../../useActive'
 import type { BoardActions } from '../actions'
 import { ItemList } from '../ItemList'
 import { ItemView } from '../ItemView'
+import { ShowMore } from '../more/ShowMore'
+import { useShowMore } from '../more/useShowMore'
 import { DEFAULT_GROUP_WIDTH } from '../group/width'
 
 /**
@@ -28,6 +31,11 @@ export function InboxColumn({
   wide?: boolean
 }) {
   const t = useT()
+  const more = useShowMore(
+    inbox.id,
+    inbox.items,
+    active.settings?.itemsPerGroup ?? DEFAULT_SETTINGS.itemsPerGroup,
+  )
   return (
     <section
       aria-label={t('inbox.title')}
@@ -54,18 +62,21 @@ export function InboxColumn({
         </div>
       </header>
       <p className="mb-3 px-1 text-[12.5px] leading-snug text-ink-3">{t('inbox.hint')}</p>
-      <ItemList
-        groupId={inbox.id}
-        items={inbox.items}
-        layout={wide ? 'grid' : 'list'}
-        renderItem={(item) =>
-          wide && item.kind === 'link' ? (
-            <LinkCard item={item} group={inbox} actions={actions} active={active} />
-          ) : (
-            <ItemView item={item} group={inbox} actions={actions} active={active} />
-          )
-        }
-      />
+      <div ref={more.boxRef}>
+        <ItemList
+          groupId={inbox.id}
+          items={more.shown}
+          layout={wide ? 'grid' : 'list'}
+          renderItem={(item) =>
+            wide && item.kind === 'link' ? (
+              <LinkCard item={item} group={inbox} actions={actions} active={active} />
+            ) : (
+              <ItemView item={item} group={inbox} actions={actions} active={active} />
+            )
+          }
+        />
+      </div>
+      <ShowMore hidden={more.hidden} expanded={more.expanded} onToggle={more.toggle} />
     </section>
   )
 }

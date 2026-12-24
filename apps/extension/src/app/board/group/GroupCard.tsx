@@ -15,6 +15,8 @@ import { ItemView } from '../ItemView'
 import type { BoardActions } from '../actions'
 import { DoneFold } from '../done/DoneFold'
 import { useDoneSplit } from '../done/useDoneSplit'
+import { ShowMore } from '../more/ShowMore'
+import { useShowMore } from '../more/useShowMore'
 import { GroupMenu } from './GroupMenu'
 import { GroupResizeHandle } from './GroupResizeHandle'
 import { RestoreButton } from './RestoreButton'
@@ -48,6 +50,11 @@ export function GroupCard({
   const effectiveWidth = compact ? undefined : (width ?? group.width ?? DEFAULT_GROUP_WIDTH)
   const counts = countItems(group.allItems)
   const split = useDoneSplit(group.items)
+  const more = useShowMore(
+    group.id,
+    split.open,
+    active.settings?.itemsPerGroup ?? DEFAULT_SETTINGS.itemsPerGroup,
+  )
   const meta = [
     counts.links ? t('count.links', { count: counts.links }) : null,
     counts.notes ? t('count.notes', { count: counts.notes }) : null,
@@ -120,13 +127,18 @@ export function GroupCard({
             <p className="px-2 pb-2 text-[12.5px] text-ink-3">{t('tags.nothingHere')}</p>
           )}
           {children ?? (
-            <ItemList
-              groupId={group.id}
-              items={split.open}
-              renderItem={(item) => (
-                <ItemView item={item} group={group} actions={actions} active={active} />
-              )}
-            />
+            <>
+              <div ref={more.boxRef}>
+                <ItemList
+                  groupId={group.id}
+                  items={more.shown}
+                  renderItem={(item) => (
+                    <ItemView item={item} group={group} actions={actions} active={active} />
+                  )}
+                />
+              </div>
+              <ShowMore hidden={more.hidden} expanded={more.expanded} onToggle={more.toggle} />
+            </>
           )}
           <AddItem groupId={group.id} actions={actions} />
           <DoneFold

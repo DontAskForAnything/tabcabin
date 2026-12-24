@@ -10,6 +10,8 @@ import { DEFAULT_SETTINGS } from '@/settings/settings'
 import type { BoardActions } from '../board/actions'
 import { AddItem } from '../board/AddItem'
 import { ItemList } from '../board/ItemList'
+import { ShowMore } from '../board/more/ShowMore'
+import { useShowMore } from '../board/more/useShowMore'
 import { ItemView } from '../board/ItemView'
 import { DoneFold } from '../board/done/DoneFold'
 import { useDoneSplit } from '../board/done/useDoneSplit'
@@ -38,6 +40,11 @@ export function CollectionSection({
   const openHere = (active.settings?.openGroupIn ?? DEFAULT_SETTINGS.openGroupIn) === 'here'
   const counts = countItems(group.allItems)
   const split = useDoneSplit(group.items)
+  const more = useShowMore(
+    group.id,
+    split.open,
+    active.settings?.itemsPerGroup ?? DEFAULT_SETTINGS.itemsPerGroup,
+  )
   const meta = [
     counts.links ? t('count.links', { count: counts.links }) : null,
     counts.notes ? t('count.notes', { count: counts.notes }) : null,
@@ -116,24 +123,29 @@ export function CollectionSection({
       </header>
       {!group.collapsed &&
         (children ?? (
-          <ItemList
-            groupId={group.id}
-            items={split.open}
-            layout="grid"
-            renderItem={(item) =>
-              item.kind === 'link' ? (
-                <LinkCard item={item} group={group} actions={actions} active={active} />
-              ) : (
-                <ItemView item={item} group={group} actions={actions} active={active} />
-              )
-            }
-            extra={
-              <div className="[&>*]:mt-0 [&>button]:h-full [&>button]:min-h-[72px]">
-                <AddItem groupId={group.id} actions={actions} />
-              </div>
-            }
-          />
+          <div ref={more.boxRef}>
+            <ItemList
+              groupId={group.id}
+              items={more.shown}
+              layout="grid"
+              renderItem={(item) =>
+                item.kind === 'link' ? (
+                  <LinkCard item={item} group={group} actions={actions} active={active} />
+                ) : (
+                  <ItemView item={item} group={group} actions={actions} active={active} />
+                )
+              }
+              extra={
+                <div className="[&>*]:mt-0 [&>button]:h-full [&>button]:min-h-[72px]">
+                  <AddItem groupId={group.id} actions={actions} />
+                </div>
+              }
+            />
+          </div>
         ))}
+      {!group.collapsed && !children && (
+        <ShowMore hidden={more.hidden} expanded={more.expanded} onToggle={more.toggle} />
+      )}
       {!group.collapsed && !children && (
         <DoneFold
           group={group}

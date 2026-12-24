@@ -4,6 +4,7 @@ import { useUi } from '@/state/ui'
 import { BoardView } from './board/BoardView'
 import { DndProvider } from './dnd/DndProvider'
 import { TrashZone } from './dnd/DropMarkers'
+import { ShowMoreCard } from './board/more/ShowMoreCard'
 import { FeedbackCard } from './feedback/FeedbackCard'
 import { Modals } from './modals/Modals'
 import { Onboarding } from './onboarding/Onboarding'
@@ -42,6 +43,7 @@ export function Shell({ surface, active }: { surface: Surface; active: ActiveCon
           <Modals active={active} />
           {!compact && <Onboarding active={active} />}
           {!compact && <FeedbackCard />}
+          {!compact && <ShowMoreCard active={active} />}
           {!compact && <TipCard active={active} />}
           <NoteToolbar />
           <SelectionBar active={active} />

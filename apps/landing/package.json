@@ -16,7 +16,7 @@
     "@tabcabin/core": "workspace:*",
     "@tabcabin/ui": "workspace:*",
     "@tailwindcss/vite": "^4.3.3",
-    "astro": "^7.3.7",
+    "astro": "^7.4.14",
     "lucide-static": "^1.53.0",
     "motion": "^14.0.0",
     "sharp": "^0.35.5"

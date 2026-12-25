@@ -11,3 +11,8 @@ minimumReleaseAgeExclude:
 overrides:
   # drizzle-kit's loader pins an esbuild with a dev-server advisory (GHSA-67mh-4wv8-2f99).
   '@esbuild-kit/core-utils>esbuild': ^0.25.0
+  # astro's compiler has a wasm fallback built on an @emnapi 2 beta; pnpm then gives that beta to
+  # the language server's wasm loader, which needs @emnapi 1, and `astro check` fails. Native
+  # builds (Linux, macOS, Windows) never load the fallback.
+  '@emnapi/runtime': 1.11.3
+  '@emnapi/core': 1.11.3

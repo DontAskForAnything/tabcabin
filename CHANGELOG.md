@@ -18,6 +18,8 @@ All notable changes to this project are documented here. The format follows
 ### Fixed
 
 - Website: two guides lost the space before a key or a link at the end of a line
+- Sync server: every request has a size limit, so an oversized one is refused before it is read
+  (sync uploads keep their larger limit)
 
 ## [1.5.4] — 2026-12-20
 

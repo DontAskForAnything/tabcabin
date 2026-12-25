@@ -24,20 +24,25 @@ export function syncRoutes(db: Db, config: Config, feed: ChangeFeed, now: () => 
   const routes = new Hono<AppEnv>()
   const auth = requireAuth(db, config, now)
 
-  routes.post('/sync/push', auth, bodyLimit({ maxSize: 10 * 1024 * 1024 }), async (c) => {
-    const body = pushSchema.safeParse(await c.req.json().catch(() => null))
-    if (!body.success) return c.json({ error: 'invalid_request', issues: body.error.issues }, 400)
-    try {
-      const user = c.get('user')
-      const result = applyPush(db, user.id, body.data, now(), config.maxRecordsPerUser)
-      if (result.accepted > 0) feed.publish(user.id, result.seq)
-      return c.json(result)
-    } catch (error) {
-      if (error instanceof QuotaExceeded)
-        return c.json({ error: 'quota_exceeded', limit: config.maxRecordsPerUser }, 413)
-      throw error
-    }
-  })
+  routes.post(
+    '/sync/push',
+    auth,
+    bodyLimit({ maxSize: 10 * 1024 * 1024, onError: (c) => c.json({ error: 'too_large' }, 413) }),
+    async (c) => {
+      const body = pushSchema.safeParse(await c.req.json().catch(() => null))
+      if (!body.success) return c.json({ error: 'invalid_request', issues: body.error.issues }, 400)
+      try {
+        const user = c.get('user')
+        const result = applyPush(db, user.id, body.data, now(), config.maxRecordsPerUser)
+        if (result.accepted > 0) feed.publish(user.id, result.seq)
+        return c.json(result)
+      } catch (error) {
+        if (error instanceof QuotaExceeded)
+          return c.json({ error: 'quota_exceeded', limit: config.maxRecordsPerUser }, 413)
+        throw error
+      }
+    },
+  )
 
   routes.get('/sync/pull', auth, (c) => {
     const query = pullQuery.safeParse(c.req.query())

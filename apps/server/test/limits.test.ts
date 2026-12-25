@@ -59,3 +59,37 @@ describe('anti-abuse limits', () => {
     expect((await push([edited])).status).toBe(200)
   })
 })
+
+describe('request size', () => {
+  it('refuses a huge body before reading it, without an account', async () => {
+    const { app } = testApp()
+    const res = await app.request(
+      '/auth/login',
+      json({ username: 'michal', password: 'x'.repeat(200 * 1024) }),
+    )
+    expect(res.status).toBe(413)
+    expect(await res.json()).toMatchObject({ error: 'too_large' })
+  })
+
+  it('still takes a large sync upload from a signed-in user', async () => {
+    const { app, db } = testApp()
+    await createUser(db, { username: 'michal', password: 'correct horse' })
+    const login = await app.request(
+      '/auth/login',
+      json({ username: 'michal', password: 'correct horse' }),
+    )
+    const { token } = (await login.json()) as { token: string }
+    const clock = { now: Date.UTC(2026, 11, 25) }
+    const changes = Array.from({ length: 400 }, (_, i) => ({
+      type: 'put',
+      entity: 'workspace',
+      row: { ...makeWorkspace({ name: `Board ${i} ${'x'.repeat(400)}`, position: 'a0' }, clock) },
+    }))
+    const res = await app.request(
+      '/sync/push',
+      json({ changes }, { Authorization: `Bearer ${token}` }),
+    )
+    expect(JSON.stringify({ changes }).length).toBeGreaterThan(128 * 1024)
+    expect(res.status).toBe(200)
+  })
+})

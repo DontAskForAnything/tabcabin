@@ -1,5 +1,6 @@
 import { sql } from 'drizzle-orm'
 import { Hono } from 'hono'
+import { bodyLimit } from 'hono/body-limit'
 import { cors } from 'hono/cors'
 import { secureHeaders } from 'hono/secure-headers'
 import pkg from '../package.json' with { type: 'json' }
@@ -12,6 +13,9 @@ import { googleRoutes } from './routes/google'
 import { shareRoutes } from './routes/shares'
 import { syncRoutes } from './routes/sync'
 import { ChangeFeed } from './sync'
+
+/** Largest request body outside sync uploads (sign-in, feedback, shares). */
+export const MAX_BODY = 64 * 1024
 
 export interface AppDeps {
   db: Db
@@ -53,6 +57,14 @@ export function createApp({
       maxAge: 600,
     }),
   )
+
+  // Every request body is small except a sync upload, which has its own, larger limit. Without
+  // this an unauthenticated request could make the server read any amount of data into memory.
+  const smallBody = bodyLimit({
+    maxSize: MAX_BODY,
+    onError: (c) => c.json({ error: 'too_large' }, 413),
+  })
+  app.use('*', (c, next) => (c.req.path === '/sync/push' ? next() : smallBody(c, next)))
 
   app.get('/health', (c) => {
     db.get(sql`select 1`)

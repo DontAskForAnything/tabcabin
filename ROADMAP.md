@@ -16,7 +16,6 @@ What's planned for TabCabin. Finished items move to the [changelog](CHANGELOG.md
 ## Fixes
 
 - [ ] Privacy page: ask for account deletion and questions by e-mail instead of a GitHub issue
-- [ ] Sync server: limit the size of every request, not only sync uploads
 - [ ] Update the sync server's and the website's dependencies
 - [ ] CSV export: cells that start with `=`, `+`, `-` or `@` are not read as formulas by
       spreadsheet apps

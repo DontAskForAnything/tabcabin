@@ -7,6 +7,7 @@ import type { Config } from '../config'
 import type { Db } from '../db/client'
 import type { AppEnv } from '../env'
 import {
+  changePassword,
   checkCredentials,
   checkPassword,
   createSession,
@@ -86,6 +87,27 @@ export function authRoutes(db: Db, config: Config, now: () => number, signups: S
   routes.get('/me', auth, (c) => {
     const user = c.get('user')
     return c.json({ user, password: hasPassword(db, user.id) })
+  })
+
+  /** A new password for an account that has one; other devices are signed out, this one stays. */
+  routes.post('/password', auth, async (c) => {
+    const user = c.get('user')
+    const body = z
+      .object({ current: z.string().max(256), password: passwordSchema })
+      .safeParse(await c.req.json().catch(() => null))
+    if (!body.success) return c.json({ error: 'invalid_request', issues: body.error.issues }, 400)
+    if (!hasPassword(db, user.id)) return c.json({ error: 'no_password' }, 409)
+    const wait = byUser.retryAfter(user.username, now())
+    if (wait > 0) {
+      c.header('Retry-After', String(wait))
+      return c.json({ error: 'too_many_attempts', retryAfter: wait }, 429)
+    }
+    if (!(await checkPassword(db, user.id, body.data.current))) {
+      byUser.hit(user.username, now())
+      return c.json({ error: 'invalid_credentials' }, 401)
+    }
+    await changePassword(db, user.id, body.data.password, c.get('tokenHash'))
+    return c.body(null, 204)
   })
 
   /**

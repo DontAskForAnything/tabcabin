@@ -1,10 +1,11 @@
-import { Cloud, CloudOff, LogOut, Trash2 } from 'lucide-react'
+import { Cloud, CloudOff, KeyRound, LogOut, Trash2 } from 'lucide-react'
 import { Button, cn } from '@tabcabin/ui'
 import { useState } from 'react'
 import { useLocale, useT } from '@/i18n'
 import { relativeTime } from '@/lib/time'
 import { type Account, INITIAL_STATE, usePendingCount, useSyncState } from '@/sync/state'
 import { SYNC_STATUS_DOT } from '@/sync/statusColors'
+import { ChangePasswordDialog } from './ChangePasswordDialog'
 import { DeleteAccountDialog } from './DeleteAccountDialog'
 import { SignOutDialog } from './SignOutDialog'
 import { useAccountOptions } from './useAccountOptions'
@@ -17,6 +18,7 @@ export function ConnectedAccount({ account }: { account: Account }) {
   const pending = usePendingCount()
   const [signingOut, setSigningOut] = useState(false)
   const [deleting, setDeleting] = useState(false)
+  const [changing, setChanging] = useState(false)
   const options = useAccountOptions(account)
 
   return (
@@ -72,6 +74,19 @@ export function ConnectedAccount({ account }: { account: Account }) {
 
       {options.canDelete && options.password !== null && (
         <div className="flex flex-col gap-2 border-t border-line pt-4">
+          {options.password && (
+            <>
+              <Button
+                variant="ghost"
+                icon={<KeyRound size={15} />}
+                className="w-fit text-ink-2"
+                onClick={() => setChanging(true)}
+              >
+                {t('account.changePassword')}
+              </Button>
+              <ChangePasswordDialog account={account} open={changing} onOpenChange={setChanging} />
+            </>
+          )}
           <Button
             variant="ghost"
             icon={<Trash2 size={15} />}

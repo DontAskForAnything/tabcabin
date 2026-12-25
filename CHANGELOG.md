@@ -19,6 +19,8 @@ All notable changes to this project are documented here. The format follows
 - Delete your account from Settings → Account & sync: a plain warning, the password again and a
   button that waits five seconds; everything on the sync server goes, the boards in the browser
   stay (needs the updated sync server)
+- Change your password from Settings → Account & sync (accounts that sign in with a password);
+  your other computers sign in again
 
 ### Fixed
 

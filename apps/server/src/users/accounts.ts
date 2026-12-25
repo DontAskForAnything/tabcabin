@@ -1,5 +1,5 @@
 import { newId } from '@tabcabin/core'
-import { asc, eq, sql } from 'drizzle-orm'
+import { and, asc, eq, ne, sql } from 'drizzle-orm'
 import { hashPassword, verifyPassword } from '../auth/password'
 import type { Db } from '../db/client'
 import { identities, sessions, users } from '../db/schema'
@@ -137,6 +137,17 @@ export async function checkPassword(db: Db, userId: string, password: string): P
   const row = db.select().from(users).where(eq(users.id, userId)).get()
   const ok = await verifyPassword(password, row?.passwordHash || DUMMY_HASH)
   return !!row?.passwordHash && ok
+}
+
+/** A new password chosen by the user: every other device is signed out, this one stays. */
+export async function changePassword(db: Db, userId: string, password: string, keep: string) {
+  const passwordHash = await hashPassword(passwordSchema.parse(password))
+  db.transaction((tx) => {
+    tx.update(users).set({ passwordHash }).where(eq(users.id, userId)).run()
+    tx.delete(sessions)
+      .where(and(eq(sessions.userId, userId), ne(sessions.tokenHash, keep)))
+      .run()
+  })
 }
 
 /** Removes the account with everything it stored (sessions, synced rows, shared links). */

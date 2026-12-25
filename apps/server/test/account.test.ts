@@ -69,3 +69,37 @@ describe('deleting an account', () => {
     expect(await (await app.request('/health')).json()).toMatchObject({ auth: { account: true } })
   })
 })
+
+describe('changing the password', () => {
+  it('needs the current one, keeps this device and signs out the others', async () => {
+    const { app, db, token, id } = await signedIn()
+    const other = createSession(db, id, { ttlMs: 86_400_000 }).token
+    const change = (current: string, password: string) =>
+      app.request('/auth/password', json({ current, password }, token))
+
+    expect((await change('wrong horse', 'battery staple')).status).toBe(401)
+    expect((await change('correct horse', 'short')).status).toBe(400)
+    expect((await change('correct horse', 'battery staple')).status).toBe(204)
+
+    const me = (t: string) => app.request('/auth/me', { headers: { Authorization: `Bearer ${t}` } })
+    expect((await me(token)).status).toBe(200)
+    expect((await me(other)).status).toBe(401)
+    const login = (password: string) =>
+      app.request('/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username: 'anna', password }),
+      })
+    expect((await login('correct horse')).status).toBe(401)
+    expect((await login('battery staple')).status).toBe(200)
+  })
+
+  it('is refused for an account without a password', async () => {
+    const { app, token } = await signedIn(false)
+    const res = await app.request(
+      '/auth/password',
+      json({ current: '', password: 'battery staple' }, token),
+    )
+    expect(res.status).toBe(409)
+  })
+})

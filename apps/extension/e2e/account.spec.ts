@@ -56,3 +56,28 @@ test('deletes the account after a pause and the password; the boards stay', asyn
   await expect(page.getByRole('heading', { name: 'Quick links' })).toBeVisible()
   await expect(page.getByRole('button', { name: 'Sign in to sync' })).toBeVisible()
 })
+
+test('changes the password; this browser stays signed in', async ({ context }) => {
+  const page = await signedIn(context)
+  const settings = await accountDialog(page)
+  await settings.getByRole('button', { name: 'Change password' }).click()
+  const dialog = page.getByRole('dialog', { name: 'Change password' })
+  const save = dialog.getByRole('button', { name: 'Change password' })
+
+  await dialog.getByLabel('Current password', { exact: true }).fill('correct horse')
+  await dialog.getByLabel('New password', { exact: true }).fill('short')
+  await save.click()
+  await expect(dialog.getByRole('alert')).toHaveText('Use at least 8 characters.')
+
+  await dialog.getByLabel('Current password', { exact: true }).fill('wrong horse')
+  await dialog.getByLabel('New password', { exact: true }).fill('battery staple')
+  await save.click()
+  await expect(dialog.getByRole('alert')).toHaveText('That password isn’t right.')
+
+  await dialog.getByLabel('Current password', { exact: true }).fill('correct horse')
+  await save.click()
+  await expect(page.getByText('Password changed')).toBeVisible()
+  expect((await login('correct horse')).status).toBe(401)
+  expect((await login('battery staple')).status).toBe(200)
+  await expect(settings.getByRole('button', { name: 'Sign out' })).toBeVisible()
+})

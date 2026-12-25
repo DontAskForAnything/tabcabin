@@ -134,6 +134,14 @@ export class SyncClient {
     return this.request<{ user: PublicUser; password?: boolean }>('/auth/me')
   }
 
+  /** A new password (other sessions end, this one stays). */
+  changePassword(current: string, password: string) {
+    return this.request<void>('/auth/password', {
+      method: 'POST',
+      body: JSON.stringify({ current, password }),
+    })
+  }
+
   /** Deletes the account and all it stored; confirmed with the password, or the username. */
   deleteAccount(confirm: { password?: string; username?: string }) {
     return this.request<void>('/auth/me', { method: 'DELETE', body: JSON.stringify(confirm) })

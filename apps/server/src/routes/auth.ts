@@ -8,8 +8,11 @@ import type { Db } from '../db/client'
 import type { AppEnv } from '../env'
 import {
   checkCredentials,
+  checkPassword,
   createSession,
   createUser,
+  deleteAccount,
+  hasPassword,
   passwordSchema,
   revokeSession,
   UserError,
@@ -80,7 +83,37 @@ export function authRoutes(db: Db, config: Config, now: () => number, signups: S
   })
 
   const auth = requireAuth(db, config, now)
-  routes.get('/me', auth, (c) => c.json({ user: c.get('user') }))
+  routes.get('/me', auth, (c) => {
+    const user = c.get('user')
+    return c.json({ user, password: hasPassword(db, user.id) })
+  })
+
+  /**
+   * Deletes the account and everything it stored. It asks for the password again (accounts
+   * without one type their username), and wrong passwords count like failed sign-ins.
+   */
+  routes.delete('/me', auth, async (c) => {
+    const user = c.get('user')
+    const body = z
+      .object({ password: z.string().max(256).optional(), username: z.string().max(64).optional() })
+      .safeParse(await c.req.json().catch(() => null))
+    if (!body.success) return c.json({ error: 'invalid_request' }, 400)
+    const key = user.username
+    const wait = byUser.retryAfter(key, now())
+    if (wait > 0) {
+      c.header('Retry-After', String(wait))
+      return c.json({ error: 'too_many_attempts', retryAfter: wait }, 429)
+    }
+    const confirmed = hasPassword(db, user.id)
+      ? await checkPassword(db, user.id, body.data.password ?? '')
+      : body.data.username?.trim().toLowerCase() === user.username
+    if (!confirmed) {
+      byUser.hit(key, now())
+      return c.json({ error: 'invalid_credentials' }, 401)
+    }
+    deleteAccount(db, user.id)
+    return c.body(null, 204)
+  })
   routes.post('/logout', auth, (c) => {
     revokeSession(db, c.get('tokenHash'))
     return c.body(null, 204)

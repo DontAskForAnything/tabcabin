@@ -4,7 +4,7 @@ import { isSyncServer } from './serverName'
 
 export type Health =
   | { state: 'checking' | 'down' }
-  | { state: 'ok'; version: string; google: boolean; signup: boolean }
+  | { state: 'ok'; version: string; google: boolean; signup: boolean; account: boolean }
 
 /** Whether the sync server answers, and which sign-in options it offers. */
 export function useServerHealth(serverUrl: string | null | undefined): Health {
@@ -25,6 +25,7 @@ export function useServerHealth(serverUrl: string | null | undefined): Health {
                 google: res.auth?.google ?? false,
                 // Older servers don't say; keep offering signup there.
                 signup: res.auth?.signup ?? true,
+                account: res.auth?.account ?? false,
               }
             : { state: 'down' },
         )

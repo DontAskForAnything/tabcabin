@@ -1,11 +1,13 @@
-import { Cloud, CloudOff, LogOut } from 'lucide-react'
+import { Cloud, CloudOff, LogOut, Trash2 } from 'lucide-react'
 import { Button, cn } from '@tabcabin/ui'
 import { useState } from 'react'
 import { useLocale, useT } from '@/i18n'
 import { relativeTime } from '@/lib/time'
 import { type Account, INITIAL_STATE, usePendingCount, useSyncState } from '@/sync/state'
 import { SYNC_STATUS_DOT } from '@/sync/statusColors'
+import { DeleteAccountDialog } from './DeleteAccountDialog'
 import { SignOutDialog } from './SignOutDialog'
+import { useAccountOptions } from './useAccountOptions'
 
 /** The signed-in account and how syncing goes (it runs by itself; there is nothing to press). */
 export function ConnectedAccount({ account }: { account: Account }) {
@@ -14,6 +16,8 @@ export function ConnectedAccount({ account }: { account: Account }) {
   const state = useSyncState() ?? INITIAL_STATE
   const pending = usePendingCount()
   const [signingOut, setSigningOut] = useState(false)
+  const [deleting, setDeleting] = useState(false)
+  const options = useAccountOptions(account)
 
   return (
     <div className="flex flex-col gap-4 pt-1">
@@ -65,6 +69,25 @@ export function ConnectedAccount({ account }: { account: Account }) {
         {t('sync.signOut')}
       </Button>
       <SignOutDialog account={account} open={signingOut} onOpenChange={setSigningOut} />
+
+      {options.canDelete && options.password !== null && (
+        <div className="flex flex-col gap-2 border-t border-line pt-4">
+          <Button
+            variant="ghost"
+            icon={<Trash2 size={15} />}
+            className="w-fit text-ink-3"
+            onClick={() => setDeleting(true)}
+          >
+            {t('account.delete')}
+          </Button>
+          <DeleteAccountDialog
+            account={account}
+            password={options.password}
+            open={deleting}
+            onOpenChange={setDeleting}
+          />
+        </div>
+      )}
     </div>
   )
 }

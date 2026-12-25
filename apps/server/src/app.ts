@@ -73,7 +73,13 @@ export function createApp({
       name: 'tabcabin',
       version: pkg.version,
       // Lets the extension offer only the sign-in options this server has.
-      auth: { password: true, google: config.google !== null, signup: config.allowSignup },
+      auth: {
+        password: true,
+        google: config.google !== null,
+        signup: config.allowSignup,
+        // Settings can delete the account (and change its password, where it has one).
+        account: true,
+      },
       feedback: config.feedbackWebhook !== null,
     })
   })

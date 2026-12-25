@@ -125,3 +125,21 @@ export async function checkCredentials(db: Db, username: string, password: strin
 
 const DUMMY_HASH =
   'scrypt$32768$8$1$AAAAAAAAAAAAAAAAAAAAAA==$AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=='
+
+/** Whether the account has a password (accounts made with Google may not). */
+export function hasPassword(db: Db, userId: string): boolean {
+  return !!db.select({ hash: users.passwordHash }).from(users).where(eq(users.id, userId)).get()
+    ?.hash
+}
+
+/** Checks a user's own password; false for a wrong one and for accounts without a password. */
+export async function checkPassword(db: Db, userId: string, password: string): Promise<boolean> {
+  const row = db.select().from(users).where(eq(users.id, userId)).get()
+  const ok = await verifyPassword(password, row?.passwordHash || DUMMY_HASH)
+  return !!row?.passwordHash && ok
+}
+
+/** Removes the account with everything it stored (sessions, synced rows, shared links). */
+export function deleteAccount(db: Db, userId: string) {
+  db.delete(users).where(eq(users.id, userId)).run()
+}

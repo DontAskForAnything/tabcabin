@@ -1,11 +1,14 @@
 export { passwordSchema, type PublicUser, UserError, usernameSchema } from './schemas'
 export {
   checkCredentials,
+  checkPassword,
   countUsers,
   createUser,
+  deleteAccount,
   deleteUser,
   ensureAdmin,
   getUser,
+  hasPassword,
   listUsers,
   setEmail,
   setPassword,

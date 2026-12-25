@@ -16,6 +16,9 @@ All notable changes to this project are documented here. The format follows
   after a few “Show more” clicks a card offers to show more of every group from the start
 - Shift and a number key (1–9) go to that workspace; the workspace menu shows the keys (the plain
   number keys still switch categories)
+- Delete your account from Settings → Account & sync: a plain warning, the password again and a
+  button that waits five seconds; everything on the sync server goes, the boards in the browser
+  stay (needs the updated sync server)
 
 ### Fixed
 

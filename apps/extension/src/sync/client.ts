@@ -22,7 +22,8 @@ interface ServerHealth {
   name: string
   version: string
   /** Sign-in options (missing on servers older than Google sign-in). */
-  auth?: { password: boolean; google: boolean; signup: boolean }
+  /** `account`: Settings can delete the account and change its password (newer servers). */
+  auth?: { password: boolean; google: boolean; signup: boolean; account?: boolean }
   /** Whether the server passes the feedback form on (missing on older servers). */
   feedback?: boolean
 }
@@ -126,6 +127,16 @@ export class SyncClient {
 
   logout() {
     return this.request<void>('/auth/logout', { method: 'POST' })
+  }
+
+  /** The signed-in user, and whether the account has a password (older servers don't say). */
+  me() {
+    return this.request<{ user: PublicUser; password?: boolean }>('/auth/me')
+  }
+
+  /** Deletes the account and all it stored; confirmed with the password, or the username. */
+  deleteAccount(confirm: { password?: string; username?: string }) {
+    return this.request<void>('/auth/me', { method: 'DELETE', body: JSON.stringify(confirm) })
   }
 
   /** The read-only link of a group, if it is shared. */

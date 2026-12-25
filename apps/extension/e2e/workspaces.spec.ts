@@ -167,6 +167,7 @@ test('Shift and a number go to that workspace; plain numbers still switch catego
 
   await page.keyboard.press('Shift+Digit1')
   await expect(switcher).toContainText('Personal')
+  await expect(page.getByRole('tab', { name: 'Read later' })).toBeVisible()
   await page.keyboard.press('2')
   await expect(page.getByRole('tab', { name: 'Read later' })).toHaveAttribute(
     'aria-selected',

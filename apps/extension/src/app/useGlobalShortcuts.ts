@@ -74,8 +74,10 @@ export function useGlobalShortcuts(active: ActiveContext) {
         workspace &&
         categories
       ) {
+        // Right after a workspace switch the list can still hold the previous workspace's categories.
         const target = categories[Number(event.key) - 1]
-        if (target) void setActiveCategory(settings, workspace.id, target.id)
+        if (target?.workspaceId === workspace.id)
+          void setActiveCategory(settings, workspace.id, target.id)
       }
     }
     window.addEventListener('keydown', onKey)

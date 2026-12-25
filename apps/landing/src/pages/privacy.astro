@@ -2,7 +2,7 @@
 import Footer from '../components/Footer.astro'
 import Nav from '../components/Nav.astro'
 import Layout from '../layouts/Layout.astro'
-import { analytics, repo } from '../site'
+import { analytics, contactEmail, repo } from '../site'
 ---
 
 <Layout
@@ -16,7 +16,7 @@ import { analytics, repo } from '../site'
       <h1 class="text-[38px] leading-tight font-semibold tracking-[-0.03em] text-ink sm:text-[46px]">
         Privacy policy
       </h1>
-      <p class="text-[14px] text-ink-3">Last updated: October 2026</p>
+      <p class="text-[14px] text-ink-3">Last updated: December 2026</p>
 
       <p>
         TabCabin is an open-source browser extension and an optional sync server. This policy
@@ -152,12 +152,20 @@ import { analytics, repo } from '../site'
 
       <h2>Deleting your data</h2>
       <ul>
-        <li>In the extension: Settings → Data → Delete all data, or uninstall the extension.</li>
         <li>
-          On the sync server: ask the person who runs it
-          {repo && ' (open an issue in the repository for the official one)'} and your account and
-          all of its data are deleted.
+          Your account and everything it keeps on the sync server: in the extension, Settings →
+          Account &amp; sync → Delete account.
         </li>
+        <li>
+          What is in your browser: Settings → Data → Delete all data, or uninstall the extension.
+        </li>
+        {contactEmail && (
+          <li>
+            Can't sign in any more? Write to <a href={`mailto:${contactEmail}`}>{contactEmail}</a>{' '}
+            with your username, and it is deleted for you.
+          </li>
+        )}
+        <li>On a sync server someone else runs, that person can delete your account too.</li>
       </ul>
 
       <h2>Children</h2>
@@ -173,14 +181,24 @@ import { analytics, repo } from '../site'
         <p>If this policy changes, the new version will be published on this page.</p>
       )}
 
-      {repo && (
+      {contactEmail ? (
         <>
           <h2>Contact</h2>
           <p>
-            Questions are welcome as an issue in the{' '}
-            <a href={`${repo}/issues`}>GitHub repository</a>.
+            Questions about your data or this policy:{' '}
+            <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.
           </p>
         </>
+      ) : (
+        repo && (
+          <>
+            <h2>Contact</h2>
+            <p>
+              Questions are welcome as an issue in the{' '}
+              <a href={`${repo}/issues`}>GitHub repository</a>.
+            </p>
+          </>
+        )
       )}
     </article>
   </main>

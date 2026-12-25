@@ -21,6 +21,14 @@ export const extensionId = extensionUrl?.match(/\/([a-p]{32})(?:[/?#]|$)/)?.[1]
  */
 export const syncUrl = address(import.meta.env.SYNC_URL)
 
+/**
+ * The address people write to about their data and with questions (the privacy page). Until it is
+ * set the page points to the repository for questions only.
+ */
+const contact = import.meta.env.CONTACT_EMAIL?.trim()
+export const contactEmail =
+  contact && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact) ? contact : undefined
+
 /** The public GitHub repository. Until it is set, links to the code and the guide stay out. */
 export const repo = address(import.meta.env.REPO_URL)
 export const selfHostingGuide = repo && `${repo}/blob/main/docs/self-hosting.md`

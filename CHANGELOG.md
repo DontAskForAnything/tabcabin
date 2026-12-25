@@ -27,6 +27,8 @@ All notable changes to this project are documented here. The format follows
 - Website: two guides lost the space before a key or a link at the end of a line
 - Sync server: every request has a size limit, so an oversized one is refused before it is read
   (sync uploads keep their larger limit)
+- Website: the privacy page explains deleting your account from Settings and gives an e-mail
+  address (new `CONTACT_EMAIL` build variable) instead of asking for a GitHub issue
 - Sync server and website: dependencies updated (security fixes in the web framework, data
   validation and build tools)
 

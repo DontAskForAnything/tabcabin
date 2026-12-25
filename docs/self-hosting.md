@@ -146,7 +146,8 @@ the form tells people this server doesn't take feedback.
 
 ## Managing accounts
 
-The image includes a small command-line tool:
+People can delete their own account and change their password in the extension (Settings → Account
+& sync). The image also includes a small command-line tool:
 
 ```bash
 docker compose exec tabcabin tabcabin list-users

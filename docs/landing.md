@@ -43,6 +43,7 @@ Two more addresses switch the site from "coming soon" to released, each on its o
 | `EXTENSION_URL` | "Get it for Chrome" buttons go there (the store listing or a release) | the buttons say "Coming soon to Chrome"    |
 | `REPO_URL`      | GitHub links in the menu, hero, footer, privacy page and the terminal | no GitHub links (for a private repository) |
 | `SYNC_URL`      | `/s/` shows groups shared through this sync server                    | `/s/` says shared groups don't open here   |
+| `CONTACT_EMAIL` | the privacy page gives this address for data requests and questions   | questions go to GitHub issues (`REPO_URL`) |
 
 Set the sync server's `SITE_URL` to this site too, so its share links point here (see
 [self-hosting.md](self-hosting.md#shared-groups)). The GitHub workflows take `SYNC_URL` from the
@@ -111,7 +112,7 @@ In Coolify, add the repository as a new application (a private one through the G
 - build pack **Dockerfile**, base directory `/`, Dockerfile location `/apps/landing/Dockerfile`
 - exposed port `80` and your domain
 - health check (optional, the image already has one): path `/health`, port `80`
-- `SITE_URL` (the same address), `EXTENSION_URL`, `REPO_URL`, `SYNC_URL` and the Umami variables as
+- `SITE_URL` (the same address), `EXTENSION_URL`, `REPO_URL`, `SYNC_URL`, `CONTACT_EMAIL` and the Umami variables as
   environment variables available at build time
 - optionally watch paths `apps/landing/**`, `packages/core/**`, `packages/ui/**`,
   `docs/screenshots/**` and `docs/promo/**`, so only changes to the site start a new deployment

@@ -462,6 +462,7 @@ export const en = {
   'settings.fixed.popover': 'Save the current page',
   'settings.fixed.filterTabs': 'Filter open tabs',
   'settings.fixed.categories': 'Switch category',
+  'settings.fixed.workspaceNumber': 'Go to workspace 1–9',
   'settings.fixed.undo': 'Undo',
   'settings.fixed.newNote': 'New note below (while editing)',
   'settings.fixed.select': 'Select several items',

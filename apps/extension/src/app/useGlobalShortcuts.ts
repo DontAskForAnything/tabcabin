@@ -1,15 +1,16 @@
 import { useEffect } from 'react'
 import { isTyping, matchesShortcut } from '@/lib/keys'
+import { workspaceKey } from '@/lib/workspaceKey'
 import { useUi } from '@/state/ui'
 import { undoLast } from '@/state/undo'
 import { useBoardActions } from './board/actions'
-import { setActiveCategory, type ActiveContext } from './useActive'
+import { setActiveCategory, setActiveWorkspace, type ActiveContext } from './useActive'
 
 export function useGlobalShortcuts(active: ActiveContext) {
   const actions = useBoardActions(active)
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      const { settings, workspace, categories } = active
+      const { settings, workspace, workspaces, categories } = active
       const ui = useUi.getState()
       if (event.key === 'Escape' && ui.selection.length) {
         ui.clearSelection()
@@ -54,6 +55,15 @@ export function useGlobalShortcuts(active: ActiveContext) {
       if (matchesShortcut(event, shortcuts.newGroup)) {
         event.preventDefault()
         void actions.createGroup()
+        return
+      }
+      const workspaceNumber = workspaceKey(event)
+      if (workspaceNumber !== null) {
+        const target = workspaces?.[workspaceNumber - 1]
+        if (target) {
+          event.preventDefault()
+          void setActiveWorkspace(target.id)
+        }
         return
       }
       if (

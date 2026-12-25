@@ -571,6 +571,7 @@ export const pl: Record<MessageKey, Message> = {
   'settings.fixed.popover': 'Zapisz bieżącą stronę',
   'settings.fixed.filterTabs': 'Filtruj otwarte karty',
   'settings.fixed.categories': 'Zmień kategorię',
+  'settings.fixed.workspaceNumber': 'Przejdź do przestrzeni 1–9',
   'settings.fixed.undo': 'Cofnij',
   'settings.fixed.newNote': 'Nowa notatka poniżej (podczas edycji)',
   'settings.fixed.select': 'Zaznacz kilka elementów',

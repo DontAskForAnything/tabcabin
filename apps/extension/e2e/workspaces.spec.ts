@@ -154,3 +154,28 @@ test('deletes a workspace and brings it back with undo', async ({ context, exten
   await page.getByRole('button', { name: 'Undo' }).click()
   await expect(dialog.getByRole('heading', { name: 'Temporary' })).toBeVisible()
 })
+
+test('Shift and a number go to that workspace; plain numbers still switch categories', async ({
+  context,
+  extensionId,
+}) => {
+  const page = await context.newPage()
+  await openBoard(page, extensionId)
+  await createWorkspace(page, 'Side project')
+  const switcher = page.getByRole('button', { name: 'Switch workspace' })
+  await expect(switcher).toContainText('Side project')
+
+  await page.keyboard.press('Shift+Digit1')
+  await expect(switcher).toContainText('Personal')
+  await page.keyboard.press('2')
+  await expect(page.getByRole('tab', { name: 'Read later' })).toHaveAttribute(
+    'aria-selected',
+    'true',
+  )
+  await page.keyboard.press('Shift+Digit2')
+  await expect(switcher).toContainText('Side project')
+
+  // The menu shows each workspace's keys.
+  await switcher.click()
+  await expect(page.getByRole('menuitem', { name: /Personal/ })).toContainText('Shift+1')
+})

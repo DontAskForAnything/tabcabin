@@ -25,6 +25,7 @@ export function ShortcutsOverlay({ open, active }: { open: boolean; active: Acti
         { label: t('settings.shortcut.newGroup'), keys: [key(shortcuts.newGroup)] },
         { label: t('settings.shortcut.bin'), keys: [key(shortcuts.bin)] },
         { label: t('settings.fixed.categories'), keys: [['1 – 9']] },
+        { label: t('settings.fixed.workspaceNumber'), keys: [[formatShortcut('shift'), '1 – 9']] },
         { label: t('settings.fixed.undo'), keys: [key('mod+z')] },
         { label: t('settings.fixed.filterTabs'), keys: [['/']] },
         { label: t('settings.fixed.help'), keys: [['?']] },

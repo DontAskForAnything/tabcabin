@@ -1,6 +1,7 @@
 import { ChevronDown, LayoutGrid, Plus } from 'lucide-react'
 import { Menu, MenuContent, MenuItem, MenuLabel, MenuSeparator, MenuTrigger } from '@tabcabin/ui'
 import { useT } from '@/i18n'
+import { formatShortcut } from '@/lib/keys'
 import { useUi } from '@/state/ui'
 import { setActiveWorkspace, type ActiveContext } from '../useActive'
 
@@ -24,11 +25,18 @@ export function WorkspaceMenu({ active }: { active: ActiveContext }) {
       </MenuTrigger>
       <MenuContent className="min-w-[260px]">
         <MenuLabel>{t('workspace.switch')}</MenuLabel>
-        {workspaces?.map((ws) => (
+        {workspaces?.map((ws, index) => (
           <MenuItem
             key={ws.id}
             icon={<span className="text-[16px] leading-none">{ws.emoji}</span>}
-            shortcut={ws.id === workspace?.id ? '✓' : undefined}
+            // Shift + its number goes there from anywhere on the board.
+            shortcut={
+              ws.id === workspace?.id
+                ? '✓'
+                : index < 9
+                  ? formatShortcut(`shift+${index + 1}`)
+                  : undefined
+            }
             onSelect={() => void setActiveWorkspace(ws.id)}
           >
             {ws.name}

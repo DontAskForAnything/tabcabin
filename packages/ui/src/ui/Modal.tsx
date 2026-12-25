@@ -113,8 +113,13 @@ export function Modal({
                   {!description && (
                     <Dialog.Description className="sr-only">{title}</Dialog.Description>
                   )}
+                  {/* Focusable, so a long dialog can be scrolled with the keyboard too. */}
                   <div
-                    className={cn('min-h-0 flex-1 overflow-y-auto', !hideTitle && 'px-6 pt-4 pb-6')}
+                    tabIndex={0}
+                    className={cn(
+                      'min-h-0 flex-1 overflow-y-auto rounded-b-[22px] outline-none focus-visible:shadow-[inset_0_0_0_2px_var(--focus)]',
+                      !hideTitle && 'px-6 pt-4 pb-6',
+                    )}
                   >
                     {children}
                   </div>

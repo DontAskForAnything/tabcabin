@@ -63,7 +63,12 @@ test('closing the welcome keeps the starter board, and search can open on top', 
 
   await page.keyboard.press('Control+k')
   await expect(page.getByRole('dialog', { name: 'Search' })).toBeVisible()
+  // While the welcome fades out it still takes the Escape key (Radix puts a closing dialog back
+  // on top for a moment), so wait until it has gone and search is on top, as for a person.
+  await expect(page.getByRole('dialog')).toHaveCount(1)
+  await page.waitForTimeout(300)
   await page.keyboard.press('Escape')
+  await expect(page.getByRole('dialog', { name: 'Search' })).toHaveCount(0)
   await expect(welcome).toBeVisible()
 
   await welcome.getByRole('button', { name: 'Close' }).click()

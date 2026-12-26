@@ -81,8 +81,13 @@ export function toBookmarksHtml(bundle: Bundle, now: number): string {
   return `${lines.join('\n')}\n`
 }
 
+/**
+ * One CSV cell. Text that a spreadsheet would run as a formula (a page can title itself
+ * `=HYPERLINK(…)`) gets a leading apostrophe, which spreadsheets show as plain text.
+ */
 const csvCell = (value: string | number | boolean) => {
-  const text = String(value)
+  const raw = String(value)
+  const text = typeof value === 'string' && /^[=+\-@\t\r]/.test(raw) ? `'${raw}` : raw
   return /[",\n\r]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text
 }
 

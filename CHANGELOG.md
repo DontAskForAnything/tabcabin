@@ -31,6 +31,8 @@ All notable changes to this project are documented here. The format follows
   address (new `CONTACT_EMAIL` build variable) instead of asking for a GitHub issue
 - Sync server and website: dependencies updated (security fixes in the web framework, data
   validation and build tools)
+- CSV export: text that starts like a formula (`=`, `+`, `-`, `@`) gets an apostrophe, so spreadsheet
+  apps show it instead of running it
 
 ## [1.5.4] — 2026-12-20
 

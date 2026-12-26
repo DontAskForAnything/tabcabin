@@ -18,6 +18,7 @@ import {
   withAccountTags,
 } from './bundle'
 import { toBookmarksHtml, toCsv } from './exporters'
+import { outlineToBundle } from './outline'
 import fixture from './fixtures/tabextend-export.json'
 import { importTabExtend, isTabExtendExport } from './tabextend'
 
@@ -171,6 +172,40 @@ describe('exporters', () => {
     expect(csv[2]).toContain('Links,note,,,Pinned,,')
     expect(csv[3]).toContain('todo,,,"line 1\nline ""2""",false')
     expect(csv[4]).toContain('link,C,https://c.example')
+  })
+
+  it('keeps spreadsheets from running text in CSV cells as formulas', () => {
+    const bundle = outlineToBundle(
+      {
+        categories: [
+          {
+            name: 'Read',
+            groups: [
+              {
+                title: '@team',
+                links: [
+                  { url: 'https://a.example', title: '=HYPERLINK("https://evil.example","x")' },
+                ],
+                notes: ['+1 for this'],
+              },
+            ],
+          },
+        ],
+      },
+      {
+        now: clock.now,
+        position: 'a0',
+        workspaceName: 'W',
+        workspaceEmoji: '📁',
+        categoryName: 'C',
+        groupName: 'G',
+      },
+    )
+    const csv = toCsv(bundle)
+    expect(csv).toContain(`"'=HYPERLINK(""https://evil.example"",""x"")"`)
+    expect(csv).toContain("'+1 for this")
+    expect(csv).toContain("'@team")
+    expect(csv).not.toMatch(/(^|,)[=+@]/m)
   })
 })
 

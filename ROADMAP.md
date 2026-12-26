@@ -9,8 +9,6 @@ What's planned for TabCabin. Finished items move to the [changelog](CHANGELOG.md
 
 ## Fixes
 
-- [ ] CSV export: cells that start with `=`, `+`, `-` or `@` are not read as formulas by
-      spreadsheet apps
 - [ ] Importing a list of links: very long runs of spaces in a line no longer slow it down
 - [ ] Sync: a computer with a wrong clock can't hide edits made on other computers
 - [ ] Live sync: a change that arrives while another one is being sent is not delayed

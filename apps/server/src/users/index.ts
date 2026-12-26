@@ -15,4 +15,4 @@ export {
   setPassword,
 } from './accounts'
 export { signInWithGoogle } from './google'
-export { createSession, resolveSession, revokeSession } from './sessions'
+export { createSession, pruneSessions, resolveSession, revokeSession } from './sessions'

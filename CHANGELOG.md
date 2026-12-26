@@ -38,6 +38,7 @@ All notable changes to this project are documented here. The format follows
   change that lost to a newer one is replaced by it right away
 - Live sync: a change that arrives while the server is sending another one goes out at once instead
   of up to 25 seconds later
+- Sync server: sign-ins that ran out are cleared from the database every few hours
 
 ## [1.5.4] — 2026-12-20
 

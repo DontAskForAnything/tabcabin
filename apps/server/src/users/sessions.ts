@@ -1,4 +1,4 @@
-import { and, eq, gt } from 'drizzle-orm'
+import { and, eq, gt, lte } from 'drizzle-orm'
 import { hashToken, newToken } from '../auth/tokens'
 import type { Db } from '../db/client'
 import { sessions, users } from '../db/schema'
@@ -54,4 +54,9 @@ export function resolveSession(
 
 export function revokeSession(db: Db, tokenHash: string) {
   db.delete(sessions).where(eq(sessions.tokenHash, tokenHash)).run()
+}
+
+/** Deletes sessions that ran out; returns how many. They can't be used, so nothing is lost. */
+export function pruneSessions(db: Db, now = Date.now()): number {
+  return db.delete(sessions).where(lte(sessions.expiresAt, now)).run().changes
 }

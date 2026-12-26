@@ -1,8 +1,8 @@
 import { makeWorkspace } from '@tabcabin/core'
 import { eq } from 'drizzle-orm'
 import { describe, expect, it } from 'vitest'
-import { records, users } from '../src/db/schema'
-import { createSession, createUser } from '../src/users'
+import { records, sessions, users } from '../src/db/schema'
+import { createSession, createUser, pruneSessions } from '../src/users'
 import { testApp } from './helpers'
 
 const json = (body: unknown, token: string, method = 'POST') => ({
@@ -101,5 +101,15 @@ describe('changing the password', () => {
       json({ current: '', password: 'battery staple' }, token),
     )
     expect(res.status).toBe(409)
+  })
+})
+
+describe('old sessions', () => {
+  it('are swept once they ran out, live ones stay', async () => {
+    const { db, id } = await signedIn()
+    createSession(db, id, { ttlMs: 1000, now: 0 })
+    expect(db.select().from(sessions).all()).toHaveLength(2)
+    expect(pruneSessions(db, Date.now())).toBe(1)
+    expect(db.select().from(sessions).all()).toHaveLength(1)
   })
 })

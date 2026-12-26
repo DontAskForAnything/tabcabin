@@ -42,6 +42,7 @@ All notable changes to this project are documented here. The format follows
 - Code: unused exports removed
 - Narrow windows: below 960 pixels the open-tabs panel folds into the rail by itself, and the top
   bar never pushes the page sideways
+- Tests: the end-to-end tests run on production React, like the store version
 
 ## [1.5.4] — 2026-12-20
 

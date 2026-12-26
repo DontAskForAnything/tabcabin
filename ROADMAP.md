@@ -12,10 +12,6 @@ What's planned for TabCabin. Finished items move to the [changelog](CHANGELOG.md
 - [ ] Sync server: remove very old deleted rows, once the extension can catch up after months
       offline (until then a computer back after a long time could miss what was deleted)
 
-## Polish
-
-- [ ] End-to-end tests run on the same build as the store version
-
 ## Website
 
 - [ ] Guides: new topics for the Tuesdays after 12 January

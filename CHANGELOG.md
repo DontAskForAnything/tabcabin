@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.6.0] — 2026-12-26
+
 ### Added
 
 - Website: a guide to exporting your collections from Toby (online on 29 December)
@@ -510,7 +512,8 @@ First release: a local-first Chrome extension.
   bookmark folders and most visited sites
 - Keyboard shortcut sheet (`?`), accessibility audit in the test suite, reduced-motion support
 
-[Unreleased]: https://github.com/DontAskForAnything/tabcabin/compare/v1.5.4...HEAD
+[Unreleased]: https://github.com/DontAskForAnything/tabcabin/compare/v1.6.0...HEAD
+[1.6.0]: https://github.com/DontAskForAnything/tabcabin/compare/v1.5.4...v1.6.0
 [1.5.4]: https://github.com/DontAskForAnything/tabcabin/compare/v1.5.3...v1.5.4
 [1.5.3]: https://github.com/DontAskForAnything/tabcabin/compare/v1.5.2...v1.5.3
 [1.5.2]: https://github.com/DontAskForAnything/tabcabin/compare/v1.5.1...v1.5.2

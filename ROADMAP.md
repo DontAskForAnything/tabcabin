@@ -16,7 +16,6 @@ What's planned for TabCabin. Finished items move to the [changelog](CHANGELOG.md
 ## Polish
 
 - [ ] End-to-end tests run on the same build as the store version
-- [ ] Remove unused code
 
 ## Website
 

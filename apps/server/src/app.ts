@@ -15,7 +15,7 @@ import { syncRoutes } from './routes/sync'
 import { ChangeFeed } from './sync'
 
 /** Largest request body outside sync uploads (sign-in, feedback, shares). */
-export const MAX_BODY = 64 * 1024
+const MAX_BODY = 64 * 1024
 
 export interface AppDeps {
   db: Db

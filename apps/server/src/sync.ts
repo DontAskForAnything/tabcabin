@@ -5,6 +5,11 @@ import type { Db } from './db/client'
 import { meta, records } from './db/schema'
 
 const MAX_BATCH = 1000
+/**
+ * How far ahead of the server's clock a change may be dated. A computer whose clock runs fast
+ * would otherwise win every later edit of the same row, from any computer, until its time came.
+ */
+const MAX_AHEAD = 5 * 60_000
 /** Rows keep fields from newer versions, so their size is capped (real rows stay far below). */
 const MAX_ROW_LENGTH = 64 * 1024
 
@@ -106,22 +111,41 @@ export function applyPush(
 ) {
   const { valid, rejected } = validate(request)
 
+  const latest = now + MAX_AHEAD
   return db.transaction((tx) => {
-    const skipped: { entity: EntityType; id: string }[] = []
+    /** Changes older than the stored row, with that row, so the sender can take it. */
+    const skipped: {
+      entity: EntityType
+      id: string
+      row: Record<string, unknown> | null
+      updatedAt: number
+    }[] = []
     const writes: (typeof records.$inferInsert)[] = []
     let added = 0
     for (const change of valid) {
       const id = change.type === 'put' ? change.row.id : change.id
-      const updatedAt = change.type === 'put' ? change.row.updatedAt : (change.at ?? now)
+      const updatedAt = Math.min(
+        change.type === 'put' ? change.row.updatedAt : (change.at ?? now),
+        latest,
+      )
       const existing = tx
-        .select({ updatedAt: records.updatedAt, live: sql<number>`${records.data} is not null` })
+        .select({
+          updatedAt: records.updatedAt,
+          data: records.data,
+          live: sql<number>`${records.data} is not null`,
+        })
         .from(records)
         .where(
           and(eq(records.userId, userId), eq(records.entity, change.entity), eq(records.id, id)),
         )
         .get()
       if (existing && existing.updatedAt > updatedAt) {
-        skipped.push({ entity: change.entity, id })
+        skipped.push({
+          entity: change.entity,
+          id,
+          row: existing.data ?? null,
+          updatedAt: existing.updatedAt,
+        })
         continue
       }
       if (change.type === 'put' && !existing?.live) added++
@@ -129,7 +153,7 @@ export function applyPush(
         userId,
         entity: change.entity,
         id,
-        data: change.type === 'put' ? change.row : null,
+        data: change.type === 'put' ? { ...change.row, updatedAt } : null,
         updatedAt,
         seq: 0,
       })

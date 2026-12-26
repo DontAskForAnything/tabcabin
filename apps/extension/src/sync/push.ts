@@ -1,5 +1,6 @@
 import { db, type OutboxEntry } from '@/db/db'
 import type { PushChange, SyncClient } from './client'
+import { applyRemote } from './pull'
 import { table } from './rows'
 
 /** The oldest queued local changes, with the current version of each row. */
@@ -35,8 +36,14 @@ export async function pushAll(client: SyncClient) {
   for (;;) {
     const { entries, changes } = await collectPush()
     if (entries.length === 0) return
-    await client.push(changes)
+    const result = await client.push(changes)
     await acknowledge(entries)
+    // The server kept a newer version of these rows (another computer, or this one with its clock
+    // behind): take it, as the next pull may not bring it again. Older servers don't send it.
+    const newer = (result.skipped ?? []).flatMap((change) =>
+      change.row === undefined ? [] : [{ ...change, row: change.row, seq: 0 }],
+    )
+    if (newer.length) await applyRemote(newer, 0)
     if (entries.length < 500) return
   }
 }

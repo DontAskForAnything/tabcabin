@@ -10,7 +10,7 @@ import { getSyncState } from './state'
  * newer version are skipped, and fields this version does not know are kept with the row, so
  * editing it here does not drop them on the other computers.
  */
-async function applyRemote(changes: RemoteChange[], seq: number) {
+export async function applyRemote(changes: RemoteChange[], seq: number) {
   await db.transaction('rw', [...entityTables(), db.outbox, db.meta], async () => {
     for (const change of changes) {
       if (!isEntityType(change.entity)) continue

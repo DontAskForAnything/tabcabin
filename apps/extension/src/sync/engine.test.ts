@@ -76,6 +76,23 @@ describe('sync engine', () => {
     engine.stop()
   })
 
+  it('takes the server’s newer copy when its own change was older', async () => {
+    const { engine, account, other } = await connectedEngine()
+    const now = Date.now()
+    const ws = makeWorkspace({ name: 'Old', position: 'a0' }, { now: now - 60_000 })
+    // Another computer's newer edit; this one already saw that row's seq earlier.
+    const newer = { ...ws, name: 'Newer', updatedAt: now }
+    await other.push([{ type: 'put', entity: 'workspace', row: newer }])
+    await engine.setAccount(account)
+    engine.stop()
+    await db.workspaces.put({ ...ws, name: 'Mine', updatedAt: now - 30_000 })
+    await db.outbox.put({ entity: 'workspace', id: ws.id, type: 'put', queuedAt: now })
+    await engine.setAccount(account)
+    expect((await db.workspaces.get(ws.id))?.name).toBe('Newer')
+    expect(await db.outbox.count()).toBe(0)
+    engine.stop()
+  })
+
   it('applies purges from other devices', async () => {
     const { engine, account, other } = await connectedEngine()
     const ws = await createWorkspace({ name: 'Work', categoryName: 'Today' })

@@ -171,7 +171,13 @@ export class SyncClient {
   push(changes: PushChange[]) {
     return this.request<{
       accepted: number
-      skipped: { entity: EntityType; id: string }[]
+      /** Older than the server's copy; newer servers send that copy along. */
+      skipped?: {
+        entity: EntityType
+        id: string
+        row?: Record<string, unknown> | null
+        updatedAt: number
+      }[]
       seq: number
     }>('/sync/push', { method: 'POST', body: JSON.stringify({ changes }) })
   }

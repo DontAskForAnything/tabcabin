@@ -72,10 +72,23 @@ describe('sync', () => {
     const res = await push([put('workspace', ws)])
     expect(await res.json()).toMatchObject({
       accepted: 0,
-      skipped: [{ entity: 'workspace', id: ws.id }],
+      // The newer copy comes along, so the sender can take it.
+      skipped: [{ entity: 'workspace', id: ws.id, row: { name: 'New' } }],
     })
     const [change] = (await pull()).changes
     expect(change!.row).toMatchObject({ name: 'New' })
+  })
+
+  it('dates a change from a clock that runs fast no later than a few minutes ahead', async () => {
+    const { push, pull } = await signedIn()
+    const ws = makeWorkspace({ name: 'Fast clock', position: 'a0' }, clock)
+    const ahead = { ...ws, updatedAt: Date.now() + 86_400_000 }
+    await push([put('workspace', ahead)])
+    const [change] = (await pull()).changes
+    expect(change!.row!.updatedAt).toBeLessThanOrEqual(Date.now() + 5 * 60_000)
+    // A normal edit made a minute later still wins.
+    const edit = { ...ws, name: 'Fixed', updatedAt: Date.now() + 6 * 60_000 }
+    expect(await (await push([put('workspace', edit)])).json()).toMatchObject({ accepted: 1 })
   })
 
   it('turns purges into tombstones', async () => {

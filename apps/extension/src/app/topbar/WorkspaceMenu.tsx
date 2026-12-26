@@ -16,7 +16,7 @@ export function WorkspaceMenu({ active }: { active: ActiveContext }) {
         <button
           type="button"
           aria-label={t('workspace.switch')}
-          className="flex h-10 max-w-[240px] items-center gap-2 rounded-xl bg-card pr-3 pl-2 text-[14px] font-semibold shadow-tile transition-colors hover:bg-raised"
+          className="flex h-10 max-w-[min(240px,100%)] min-w-0 items-center gap-2 rounded-xl bg-card pr-3 pl-2 text-[14px] font-semibold shadow-tile transition-colors hover:bg-raised"
         >
           <span className="text-[20px] leading-none">{workspace?.emoji ?? '📦'}</span>
           <span className="truncate">{workspace?.name ?? '…'}</span>

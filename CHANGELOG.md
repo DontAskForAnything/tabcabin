@@ -40,6 +40,8 @@ All notable changes to this project are documented here. The format follows
   of up to 25 seconds later
 - Sync server: sign-ins that ran out are cleared from the database every few hours
 - Code: unused exports removed
+- Narrow windows: below 960 pixels the open-tabs panel folds into the rail by itself, and the top
+  bar never pushes the page sideways
 
 ## [1.5.4] — 2026-12-20
 

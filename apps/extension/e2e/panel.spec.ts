@@ -231,3 +231,27 @@ test('opens a saved group as a tab group in this window when set', async ({
     )
     .toEqual({ windows: 1, title: 'Quick links', tabs: 4 })
 })
+
+test('in a narrow window the panel folds into the rail and nothing scrolls sideways', async ({
+  context,
+  extensionId,
+}) => {
+  const page = await context.newPage()
+  await page.goto(`chrome-extension://${extensionId}/newtab.html`)
+  await expect(page.getByRole('heading', { name: 'Quick links' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Save all tabs' })).toBeVisible()
+
+  await page.setViewportSize({ width: 800, height: 800 })
+  await expect(page.getByRole('button', { name: 'Save all tabs' })).toBeHidden()
+  await expect(page.getByRole('heading', { name: 'Quick links' })).toBeVisible()
+
+  await page.setViewportSize({ width: 360, height: 800 })
+  const sideways = await page.evaluate(
+    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  )
+  expect(sideways).toBeLessThanOrEqual(0)
+
+  // Wide again: the panel comes back as it was set.
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await expect(page.getByRole('button', { name: 'Save all tabs' })).toBeVisible()
+})

@@ -9,6 +9,7 @@ import { SaveTabsMenu } from './SaveTabsMenu'
 import { filterTabs, tabBlocks } from './tabBlocks'
 import { TabFilter } from './TabFilter'
 import { TabList } from './TabList'
+import { useNarrowWindow } from './useNarrowWindow'
 import { usePanelData } from './usePanelData'
 import { usePickHint } from './pickHint'
 import { WindowSwitcher } from './WindowSwitcher'
@@ -27,6 +28,7 @@ export function PanelBody({
   const selected = usePanel((s) => s.selected)
   const clearSelection = usePanel((s) => s.clear)
   const pickHint = usePickHint()
+  const narrow = useNarrowWindow()
   const [filter, setFilter] = useState('')
   const blocks = useMemo(
     () => tabBlocks(filterTabs(data.inWindow, filter), data.groups),
@@ -35,7 +37,11 @@ export function PanelBody({
 
   return (
     <div className="flex h-full min-h-0 flex-col gap-3.5 px-3.5 pt-[18px] pb-4">
-      <PanelHeader pinned={active.settings?.sidebarMode !== 'rail'} onPinChange={onPinChange} />
+      <PanelHeader
+        pinned={active.settings?.sidebarMode !== 'rail'}
+        canPin={!narrow}
+        onPinChange={onPinChange}
+      />
       <WindowSwitcher data={data} />
       <TabFilter value={filter} onChange={setFilter} />
       <TabList blocks={blocks} allTabs={data.inWindow} loaded={data.loaded} active={active} />

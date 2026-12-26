@@ -63,11 +63,16 @@ export function syncRoutes(db: Db, config: Config, feed: ChangeFeed, now: () => 
       stream.onAbort(unsubscribe)
       await stream.writeSSE({ event: 'hello', data: JSON.stringify({ seq: currentSeq(db) }) })
       while (!stream.aborted) {
-        await new Promise<void>((resolve) => {
-          wake = resolve
-          setTimeout(resolve, 25_000)
-        })
-        wake = null
+        // A change that came in while the last event was being written goes out right away.
+        if (latest === null) {
+          let timer: ReturnType<typeof setTimeout> | undefined
+          await new Promise<void>((resolve) => {
+            wake = resolve
+            timer = setTimeout(resolve, 25_000)
+          })
+          wake = null
+          clearTimeout(timer)
+        }
         if (stream.aborted) break
         if (latest !== null) {
           await stream.writeSSE({ event: 'change', data: JSON.stringify({ seq: latest }) })

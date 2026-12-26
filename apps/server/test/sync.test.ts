@@ -217,4 +217,20 @@ describe('sync', () => {
     controller.abort()
     await reader.cancel().catch(() => undefined)
   })
+
+  it('sends a change that comes right after connecting', async () => {
+    const { app, headers, push } = await signedIn()
+    const controller = new AbortController()
+    const res = await app.request('/events', { headers, signal: controller.signal })
+    await push([put('workspace', makeWorkspace({ name: 'Early', position: 'a0' }, clock))])
+    const reader = res.body!.getReader()
+    const decoder = new TextDecoder()
+    let text = ''
+    const started = Date.now()
+    while (!/event: change/.test(text) && Date.now() - started < 3000)
+      text += decoder.decode((await reader.read()).value)
+    expect(text).toMatch(/event: change\ndata: \{"seq":1\}/)
+    controller.abort()
+    await reader.cancel().catch(() => undefined)
+  }, 10_000)
 })

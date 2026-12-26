@@ -9,7 +9,6 @@ What's planned for TabCabin. Finished items move to the [changelog](CHANGELOG.md
 
 ## Fixes
 
-- [ ] Live sync: a change that arrives while another one is being sent is not delayed
 - [ ] Narrow windows: the open-tabs panel hides itself and the board never scrolls sideways
 - [ ] Sync server: remove expired sign-ins and very old deleted rows
 

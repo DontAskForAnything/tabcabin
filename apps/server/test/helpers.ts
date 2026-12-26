@@ -7,7 +7,7 @@ import { migrationsFolder } from '../src/paths'
 export function testApp(
   env: Record<string, string> = {},
   now?: () => number,
-  deps: Pick<AppDeps, 'fetch'> = {},
+  deps: Pick<AppDeps, 'fetch' | 'feed'> = {},
 ) {
   const config = loadConfig({ DATA_DIR: '/tmp/unused', ...env })
   const { db, sqlite } = openDatabase(':memory:', migrationsFolder())

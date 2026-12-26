@@ -36,6 +36,8 @@ All notable changes to this project are documented here. The format follows
 - Importing a list of links: a line with a very long run of spaces no longer freezes the page
 - Sync: a computer whose clock runs fast can no longer hide edits made on other computers, and a
   change that lost to a newer one is replaced by it right away
+- Live sync: a change that arrives while the server is sending another one goes out at once instead
+  of up to 25 seconds later
 
 ## [1.5.4] — 2026-12-20
 

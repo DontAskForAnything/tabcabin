@@ -8,6 +8,19 @@ import { importableUrl, type Outline, type OutlineGroup } from './outline'
 
 const URL_PATTERN = /\b(?:https?|ftp|file):\/\/[^\s<>"'|]+/i
 
+const SEPARATORS = new Set(['|', '-', '–', '—', ':'])
+
+/**
+ * The text around an address without one separator at either end ("url | title", "title - url").
+ * Done by hand: a regular expression for it takes quadratic time on long runs of spaces.
+ */
+function stripSeparator(text: string): string {
+  let rest = text.trim()
+  if (SEPARATORS.has(rest[0] ?? '')) rest = rest.slice(1).trimStart()
+  if (SEPARATORS.has(rest.at(-1) ?? '')) rest = rest.slice(0, -1).trimEnd()
+  return rest
+}
+
 export function isUrlList(text: string): boolean {
   const lines = text.split(/\r?\n/).filter((line) => line.trim())
   const withUrl = lines.filter((line) => URL_PATTERN.test(line)).length
@@ -46,9 +59,9 @@ export function parseUrlList(text: string): Outline {
       continue
     }
     if (!group) groups.push((group = { title: '', links: [] }))
-    const rest = (line.slice(0, match!.index) + line.slice(match!.index + match![0].length))
-      .replace(/^\s*[|\-–—:]\s*|\s*[|\-–—:]\s*$/g, '')
-      .trim()
+    const rest = stripSeparator(
+      line.slice(0, match!.index) + line.slice(match!.index + match![0].length),
+    )
     group.links.push({ url, title: rest || url })
   }
   return { categories: [{ name: '', groups: groups.filter((g) => g.links.length > 0) }] }

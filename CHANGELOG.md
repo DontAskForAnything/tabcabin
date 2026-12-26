@@ -33,6 +33,7 @@ All notable changes to this project are documented here. The format follows
   validation and build tools)
 - CSV export: text that starts like a formula (`=`, `+`, `-`, `@`) gets an apostrophe, so spreadsheet
   apps show it instead of running it
+- Importing a list of links: a line with a very long run of spaces no longer freezes the page
 
 ## [1.5.4] — 2026-12-20
 

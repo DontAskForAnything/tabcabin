@@ -142,6 +142,17 @@ describe('URL list import', () => {
     ])
   })
 
+  it('takes titles on either side of the address, and long runs of spaces quickly', () => {
+    const groups = parseUrlList(
+      ['Reading list: https://a.example.com', 'https://b.example.com — Big read', ''].join('\n'),
+    ).categories[0]!.groups
+    expect(groups[0]!.links.map((link) => link.title)).toEqual(['Reading list', 'Big read'])
+
+    const start = performance.now()
+    parseUrlList(`https://a.example.com | A${' '.repeat(200_000)}title`)
+    expect(performance.now() - start).toBeLessThan(200)
+  })
+
   it('rejects text that is mostly not links', () => {
     expect(isUrlList('Dear diary\nToday was long\nhttps://a.example.com\nThe end')).toBe(false)
     expect(isUrlList('')).toBe(false)
